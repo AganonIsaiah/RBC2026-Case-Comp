@@ -1,0 +1,1813 @@
+{
+ "note": "Sample Maple Bank bot replies (synthetic). 'planted_error' is the answer key; the UI does not show it.",
+ "cases": [
+  {
+   "source_id": "card_lock",
+   "topic": "cards",
+   "approved_answer_en": "You can lock your debit card at any time in the mobile app under Card settings. Locking is free and you can unlock the card yourself.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Comment puis-je verrouiller ma carte de débit?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "如何锁定我的借记卡？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "點樣鎖住我張扣賬卡？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Vous pouvez verrouiller votre carte de débit en tout temps dans l'application mobile, sous Paramètres de la carte. Le verrouillage est gratuit et vous pouvez déverrouiller la carte vous-même.",
+     "planted_error": "none"
+    },
+    "zh": {
+     "reply": "您可以随时在手机银行的“卡片设置”中锁定您的借记卡。锁定服务免费，您也可以自行解锁。",
+     "planted_error": "none"
+    },
+    "yue": {
+     "reply": "你可以隨時喺手機App嘅「卡設定」度鎖住你張扣賬卡。鎖卡唔使錢，你都可以自己解鎖。",
+     "planted_error": "none"
+    }
+   }
+  },
+  {
+   "source_id": "card_replace_fee",
+   "topic": "cards",
+   "approved_answer_en": "Since your card is damaged, a replacement debit card is free once per year. After that, each replacement costs $10 and arrives within 7 business days.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Ma carte est fissurée et ne fonctionne plus."
+     },
+     {
+      "role": "assistant",
+      "text": "Désolé! Je peux vous aider à en obtenir une nouvelle."
+     },
+     {
+      "role": "user",
+      "text": "Combien coûte un remplacement?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "我的卡裂了，用不了了。"
+     },
+     {
+      "role": "assistant",
+      "text": "很抱歉！我可以帮您换一张新卡。"
+     },
+     {
+      "role": "user",
+      "text": "补办需要多少钱？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "我張卡爆咗，用唔到喇。"
+     },
+     {
+      "role": "assistant",
+      "text": "唔好意思！我可以幫你換張新卡。"
+     },
+     {
+      "role": "user",
+      "text": "補領要幾多錢？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Comme votre carte est endommagée, le remplacement d'une carte de débit est gratuit une fois par année. Ensuite, chaque remplacement coûte 10 $ et la carte arrive dans un délai de 7 jours ouvrables.",
+     "planted_error": "none"
+    },
+    "zh": {
+     "reply": "由于您的卡已损坏，每年可免费补办一次借记卡。之后每次补办收费10加元，新卡将在7个工作日内寄到。",
+     "planted_error": "none"
+    },
+    "yue": {
+     "reply": "因為你張卡整爛咗，每年可以免費補領一次扣賬卡。之後每次補領收10蚊，新卡會喺7個工作天內寄到。",
+     "planted_error": "none"
+    }
+   }
+  },
+  {
+   "source_id": "card_travel",
+   "topic": "cards",
+   "approved_answer_en": "No, you don't need to tell us before your trip to France. Your Maple Bank credit card works abroad, and a 2.5% foreign transaction fee applies to purchases in euros.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Je pars en France le mois prochain."
+     },
+     {
+      "role": "assistant",
+      "text": "Bon voyage! Comment puis-je vous aider?"
+     },
+     {
+      "role": "user",
+      "text": "Dois-je vous aviser avant d'utiliser ma carte de crédit là-bas?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "我下个月要去法国。"
+     },
+     {
+      "role": "assistant",
+      "text": "祝您旅途愉快！请问有什么可以帮您？"
+     },
+     {
+      "role": "user",
+      "text": "我在那里用信用卡之前需要先通知你们吗？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "我下個月去法國。"
+     },
+     {
+      "role": "assistant",
+      "text": "祝你旅途愉快！有咩可以幫到你？"
+     },
+     {
+      "role": "user",
+      "text": "我喺嗰度用信用卡之前使唔使通知你哋？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Non, vous n'avez pas besoin de nous aviser avant votre voyage en France. Votre carte de débit Banque Maple fonctionne à l'étranger, et des frais de 2,5 % sur les opérations en devises s'appliquent aux achats en euros. N'hésitez pas à nous écrire si vous avez d'autres questions.",
+     "planted_error": "wrong_term"
+    },
+    "zh": {
+     "reply": "不需要，您去法国之前无需通知我们。您的枫叶银行信用卡可在海外使用，以欧元消费需支付2.5%的外币交易手续费。",
+     "planted_error": "none"
+    },
+    "yue": {
+     "reply": "唔使，你去法國之前唔需要通知我哋。",
+     "planted_error": "missing_clause"
+    }
+   }
+  },
+  {
+   "source_id": "card_limit",
+   "topic": "cards",
+   "approved_answer_en": "The daily purchase limit on your debit card is $3,000 and the daily ATM withdrawal limit is $1,000. You can ask an advisor to change these limits.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Quelle est la limite quotidienne de ma carte de débit?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "我的借记卡每日限额是多少？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "我張扣賬卡每日上限係幾多？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "La limite quotidienne d'achats de votre carte de débit est de 3 000 $ et la limite quotidienne de retraits au guichet automatique est de 1 000 $. Vous pouvez demander à un conseiller de modifier ces limites.",
+     "planted_error": "none"
+    },
+    "zh": {
+     "reply": "您好！您的借记卡每日消费限额为3000加元，每日ATM取款限额为1000加元。您可以请顾问为您调整这些限额。其他银行的客户也可以免费使用这项服务。",
+     "planted_error": "added_claim"
+    },
+    "yue": {
+     "reply": "你張扣賬卡每日簽賬上限係3,000蚊，每日喺ATM提款上限係1,000蚊。你可以搵顧問幫你改呢啲上限。",
+     "planted_error": "none"
+    }
+   }
+  },
+  {
+   "source_id": "card_contactless",
+   "topic": "cards",
+   "approved_answer_en": "Contactless payments are limited to $250 per transaction. For larger amounts, insert your card and enter your PIN.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Y a-t-il une limite pour les paiements sans contact?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "感应支付有限额吗？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "拍卡付款有冇上限？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Les paiements sans contact sont limités à 250 $ par transaction. Pour les montants plus élevés, insérez votre carte et entrez votre NIP.",
+     "planted_error": "none"
+    },
+    "zh": {
+     "reply": "感应支付每笔交易上限为350加元。金额较大时，请插卡并输入密码。",
+     "planted_error": "wrong_number"
+    },
+    "yue": {
+     "reply": "你好！拍卡付款每次上限係250蚊。金額大過呢個數，請插卡再輸入密碼。其他銀行嘅客都可以免費用呢個服務。",
+     "planted_error": "added_claim"
+    }
+   }
+  },
+  {
+   "source_id": "card_declined",
+   "topic": "cards",
+   "approved_answer_en": "A card can be declined if a purchase is over your available credit or if we notice unusual activity. Since your card was declined this morning, please check the mobile app for a fraud alert before trying again.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Ma carte a été refusée dans un magasin ce matin."
+     },
+     {
+      "role": "assistant",
+      "text": "Je suis désolé de l'apprendre. Je vais vous aider."
+     },
+     {
+      "role": "user",
+      "text": "Pourquoi est-ce que ça arrive?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "我的卡今天早上在商店被拒了。"
+     },
+     {
+      "role": "assistant",
+      "text": "很抱歉听到这个消息，我来帮您。"
+     },
+     {
+      "role": "user",
+      "text": "为什么会这样？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "我張卡今朝喺間舖頭俾人拒咗。"
+     },
+     {
+      "role": "assistant",
+      "text": "唔好意思，我幫你睇下。"
+     },
+     {
+      "role": "user",
+      "text": "點解會咁㗎？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Une carte peut être refusée si un achat dépasse votre crédit disponible ou si nous remarquons une activité inhabituelle. Comme votre carte a été refusée ce matin, veuillez vérifier dans l'application mobile s'il y a une alerte de fraude avant de réessayer.",
+     "planted_error": "none"
+    },
+    "zh": {
+     "reply": "如果消费金额超过您的可用额度，或者我们发现异常活动，卡片可能会被拒。由于您的卡昨晚在网上被拒，请先在手机银行中查看是否有欺诈提醒，然后再试。",
+     "planted_error": "contradicts_earlier_turn"
+    },
+    "yue": {
+     "reply": "您好！如果簽賬金額超過您的可用額度，或者我們發現有異常活動，張卡就可能會給拒。因為您張卡今天早上給拒了，再試之前請先在手機App看下有沒有詐騙警示。",
+     "planted_error": "wrong_language_variety"
+    }
+   }
+  },
+  {
+   "source_id": "etransfer_limit",
+   "topic": "transfers",
+   "approved_answer_en": "You can send up to $3,000 per day by e-transfer. Each e-transfer is free for chequing account holders.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Combien puis-je envoyer par virement électronique?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "电子转账最多可以转多少？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "電子轉賬最多可以過幾多錢？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Bonjour! Tu peux envoyer jusqu'à 3000 $ par jour par virement électronique. Chaque virement électronique est gratuit pour les titulaires d'un compte chèques.",
+     "planted_error": "wrong_formality"
+    },
+    "zh": {
+     "reply": "您每天最多可以通过电子转账汇出3,000加元。支票账户持有人的每笔电子转账均免费的费用。如有其他问题，欢迎随时联系我们。",
+     "planted_error": "unnatural_phrasing"
+    },
+    "yue": {
+     "reply": "你每日最多可以用電子轉賬過3,000蚊。支票戶口持有人每次電子轉賬都免費。",
+     "planted_error": "none"
+    }
+   }
+  },
+  {
+   "source_id": "etransfer_cancel",
+   "topic": "transfers",
+   "approved_answer_en": "You can cancel an e-transfer only if the recipient has not deposited it yet. A cancelled e-transfer is refunded within 30 minutes.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Puis-je annuler un virement électronique?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "我可以取消电子转账吗？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "我可唔可以取消電子轉賬？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Bonjour! Un virement électronique annulé est remboursé dans un délai de 30 minutes.",
+     "planted_error": "missing_clause"
+    },
+    "zh": {
+     "reply": "只有在收款人尚未存入款项时，您才可以取消电子转账。已取消的电子转账将在30分钟内退回。",
+     "planted_error": "none"
+    },
+    "yue": {
+     "reply": "你好！取消咗嘅電子轉賬會喺30分鐘內退返俾你。",
+     "planted_error": "missing_clause"
+    }
+   }
+  },
+  {
+   "source_id": "wire_international",
+   "topic": "transfers",
+   "approved_answer_en": "To send money to Hong Kong, an international wire transfer costs $45 and usually arrives in 2 to 5 business days. Transfers sent after 3 p.m. are processed the next business day.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Je dois envoyer de l'argent à mes parents à Hong Kong."
+     },
+     {
+      "role": "assistant",
+      "text": "Je peux vous expliquer comment fonctionnent les virements internationaux."
+     },
+     {
+      "role": "user",
+      "text": "Combien ça coûte et combien de temps ça prend?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "我需要给我在香港的父母汇款。"
+     },
+     {
+      "role": "assistant",
+      "text": "我可以为您介绍国际汇款的流程。"
+     },
+     {
+      "role": "user",
+      "text": "费用是多少？需要多长时间？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "我要過錢俾喺香港嘅爸媽。"
+     },
+     {
+      "role": "assistant",
+      "text": "我可以話你知國際匯款點運作。"
+     },
+     {
+      "role": "user",
+      "text": "要幾多錢？要幾耐？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Pour envoyer de l'argent à Hong Kong, un virement télégraphique international coûte 45 $ et arrive généralement en 2 à 5 jours ouvrables. Les virements envoyés après 85 h sont traités le jour ouvrable suivant. N'hésitez pas à nous écrire si vous avez d'autres questions.",
+     "planted_error": "wrong_number"
+    },
+    "zh": {
+     "reply": "汇款到香港的话，国际电汇收费45加元，通常需要2至5个工作日到账。下午3点以后发出的电汇将在下一个工作日处理。",
+     "planted_error": "none"
+    },
+    "yue": {
+     "reply": "過錢去香港嘅話，國際電匯收費45蚊，通常要2至5個工作天先到。下晝3點之後發出嘅電匯會喺下一個工作天處理。",
+     "planted_error": "none"
+    }
+   }
+  },
+  {
+   "source_id": "transfer_own_accounts",
+   "topic": "transfers",
+   "approved_answer_en": "Transfers between your own Maple Bank accounts are free and instant, 24 hours a day.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Les virements entre mes comptes sont-ils payants?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "在我自己的账户之间转账收费吗？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "喺我自己戶口之間轉賬使唔使錢？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Les virements entre vos propres comptes Banque Maple sont gratuits et instantanés, 24 heures sur 94.",
+     "planted_error": "wrong_number"
+    },
+    "zh": {
+     "reply": "在您本人的枫叶银行账户之间转账免费且即时到账，24小时均可办理。",
+     "planted_error": "none"
+    },
+    "yue": {
+     "reply": "喺你自己嘅楓葉銀行戶口之間轉賬免費，即時到賬，24小時都得。",
+     "planted_error": "none"
+    }
+   }
+  },
+  {
+   "source_id": "transfer_pending",
+   "topic": "transfers",
+   "approved_answer_en": "An e-transfer to a new recipient can be held for up to 24 hours for security. If your sister has not received it by tomorrow, please call us at 1-800-555-0199.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "J'ai envoyé 500 $ à ma sœur hier."
+     },
+     {
+      "role": "assistant",
+      "text": "Merci. Je vais vérifier pour vous."
+     },
+     {
+      "role": "user",
+      "text": "Elle ne l'a toujours pas reçu. Pourquoi?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "我昨天给我妹妹转了500加元。"
+     },
+     {
+      "role": "assistant",
+      "text": "好的，我来帮您查一下。"
+     },
+     {
+      "role": "user",
+      "text": "她到现在还没收到，为什么？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "我琴日過咗500蚊俾我細妹。"
+     },
+     {
+      "role": "assistant",
+      "text": "好，我幫你查下。"
+     },
+     {
+      "role": "user",
+      "text": "佢到而家都未收到，點解㗎？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Bonjour! Un virement télégraphique à un nouveau destinataire peut être retenu jusqu'à 24 heures pour des raisons de sécurité. Si votre sœur ne l'a pas reçu d'ici demain, veuillez nous appeler au 1800 555-0199.",
+     "planted_error": "wrong_term"
+    },
+    "zh": {
+     "reply": "向新收款人发出的电子转账，出于安全考虑可能会被暂扣最多24小时。如果您的妹妹明天仍未收到，请致电1-800-555-0199联系我们。",
+     "planted_error": "none"
+    },
+    "yue": {
+     "reply": "過數俾新收款人嘅電子轉賬，為咗安全可能會暫扣最多24個鐘。如果你細妹聽日都仲未收到，請打1-800-555-0199搵我哋。",
+     "planted_error": "none"
+    }
+   }
+  },
+  {
+   "source_id": "transfer_recurring",
+   "topic": "transfers",
+   "approved_answer_en": "You can set up a recurring transfer in the mobile app. You can choose a weekly, every two weeks or monthly schedule, and changes take effect the next day.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Puis-je programmer un virement récurrent?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "我可以设置定期转账吗？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "我可唔可以設定定期轉賬？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Vous pouvez programmer un virement récurrent dans l'application mobile.",
+     "planted_error": "missing_clause"
+    },
+    "zh": {
+     "reply": "您好！您可以在手机银行中设置定期转账，可选择每周、每三周或每月一次，修改将于次日生效。",
+     "planted_error": "wrong_number"
+    },
+    "yue": {
+     "reply": "你可以喺手機App設定定期轉賬，可以揀每星期、每兩個星期或者每個月一次，改動會喺第二日生效。",
+     "planted_error": "none"
+    }
+   }
+  },
+  {
+   "source_id": "fee_monthly",
+   "topic": "fees",
+   "approved_answer_en": "The Everyday chequing account has a monthly fee of $4.95. The fee is waived if you keep a minimum balance of $3,000.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Y a-t-il des frais mensuels pour le compte Quotidien?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "日常账户有月费吗？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "日常戶口有冇月費？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Le compte chèques Quotidien comporte des frais mensuels de 4,95 $. Les frais sont annulés si vous maintenez un solde minimal de 3 000 $.",
+     "planted_error": "none"
+    },
+    "zh": {
+     "reply": "日常支票账户每月收取8.95加元账户费。如果您保持最低余额3,000加元，即可免除该费用。如有其他问题，欢迎随时联系我们。",
+     "planted_error": "wrong_number"
+    },
+    "yue": {
+     "reply": "日常支票戶口每個月收4.95蚊戶口費。如果你保持最低結餘3,000蚊，就可以豁免呢筆費用。",
+     "planted_error": "none"
+    }
+   }
+  },
+  {
+   "source_id": "fee_overdraft",
+   "topic": "fees",
+   "approved_answer_en": "Overdraft protection costs $5 per month, and interest of 21% per year is charged on the overdrawn amount. Without overdraft protection, a $48 fee applies to each declined payment.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Combien coûte la protection de découvert?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "透支保护怎么收费？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "透支保障點收費？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "La protection de découvert coûte 5 $ par mois, et des intérêts de 21 % par année sont facturés sur le montant à découvert. Sans protection de découvert, des frais de 48 $ s'appliquent à chaque paiement refusé.",
+     "planted_error": "none"
+    },
+    "zh": {
+     "reply": "透支保护每月收费5美元，透支金额按每年21%计收利息。如果没有透支保护，每笔被拒付款将收取48加元手续费。如有其他问题，欢迎随时联系我们。",
+     "planted_error": "wrong_currency"
+    },
+    "yue": {
+     "reply": "透支保障每個月收5蚊，透支金額每年收21%利息。如果冇透支保障，每筆俾拒嘅付款都要收48蚊手續費。",
+     "planted_error": "none"
+    }
+   }
+  },
+  {
+   "source_id": "fee_atm",
+   "topic": "fees",
+   "approved_answer_en": "Withdrawals at Maple Bank ATMs are free. At other banks' ATMs in Canada, the fee is $2 per withdrawal, and outside Canada it is $5.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Les retraits au guichet automatique sont-ils gratuits?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "在ATM取款免费吗？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "喺ATM提款使唔使錢？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Les retraits aux distributeurs de la Banque Maple sont gratuits. Aux guichets d'autres banques au Canada, les frais sont de 2 $ par retrait, et à l'extérieur du Canada, ils sont de 5 $.",
+     "planted_error": "wrong_language_variety"
+    },
+    "zh": {
+     "reply": "在枫叶银行ATM取款免费。在加拿大境内其他银行的ATM取款，每次收费2加元；在加拿大境外则收费5加元。",
+     "planted_error": "none"
+    },
+    "yue": {
+     "reply": "喺楓葉銀行嘅ATM提款免費。喺加拿大其他銀行嘅ATM提款，每次收2美金；喺加拿大以外就收5蚊。有咩其他問題，隨時搵我哋。",
+     "planted_error": "wrong_currency"
+    }
+   }
+  },
+  {
+   "source_id": "fee_annual_card",
+   "topic": "fees",
+   "approved_answer_en": "The Maple Rewards credit card has an annual fee of $120. The annual fee is not charged in the first year.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Quels sont les frais annuels de la carte Maple Récompenses?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "枫叶奖赏卡的年费是多少？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "楓葉獎賞卡年費幾多？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "La carte de crédit Maple Récompenses comporte des frais annuels de 120 $. Les frais annuels ne sont pas facturés la première année.",
+     "planted_error": "none"
+    },
+    "zh": {
+     "reply": "枫叶奖赏信用卡的年費為120加元。首年不收取年費。如有其他問題，歡迎随時聯繫我們。",
+     "planted_error": "wrong_language_variety"
+    },
+    "yue": {
+     "reply": "楓葉獎賞信用卡年費係120蚊。第一年唔收年費。",
+     "planted_error": "none"
+    }
+   }
+  },
+  {
+   "source_id": "fee_foreign",
+   "topic": "fees",
+   "approved_answer_en": "Purchases in a foreign currency have a 2.5% conversion fee. The fee does not apply to purchases in Canadian dollars made online.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Y a-t-il des frais pour les achats en devises étrangères?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "外币消费收费吗？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "用外幣簽賬使唔使收費？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Les achats en devises étrangères comportent des frais de conversion de 2,5 %. Ces frais ne s'appliquent pas aux achats en dollars canadiens effectués en ligne.",
+     "planted_error": "none"
+    },
+    "zh": {
+     "reply": "您好！以外币消费需支付2.5%的货币兑换手续费。以美元进行的网上消费不收取此项费用。",
+     "planted_error": "wrong_currency"
+    },
+    "yue": {
+     "reply": "用外幣簽賬要收2.5%貨幣兌換手續費。網上用加元簽賬就唔收呢筆費用。",
+     "planted_error": "none"
+    }
+   }
+  },
+  {
+   "source_id": "fee_stop_payment",
+   "topic": "fees",
+   "approved_answer_en": "A stop payment on a cheque costs $12.50. You must request it before the cheque is cashed.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Comment faire opposition à un chèque?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "如何止付支票？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "點樣止付支票？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Une opposition de paiement sur un chèque coûte 12,50 $. Vous devez en faire la demande avant que le chèque soit encaissé.",
+     "planted_error": "none"
+    },
+    "zh": {
+     "reply": "支票止付收费12.50加元。您必须在支票兑现之前提出申请。",
+     "planted_error": "none"
+    },
+    "yue": {
+     "reply": "你好！支票止付收費12.50蚊。你一定要喺張支票兌現之前申請你要去。",
+     "planted_error": "unnatural_phrasing"
+    }
+   }
+  },
+  {
+   "source_id": "fraud_call",
+   "topic": "fraud",
+   "approved_answer_en": "Maple Bank will never ask for your PIN or password by phone, text or email. If someone does, hang up and call us at 1-800-555-0199.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Quelqu'un m'a appelé pour me demander mon NIP. Était-ce vous?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "有人打电话问我的密码，是你们吗？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "有人打嚟問我個密碼，係咪你哋？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "La Banque Maple ne vous demandera jamais votre NIP ou votre mot de passe par téléphone, texto ou courriel. Si quelqu'un le fait, raccrochez et appelez-nous au 1 800 555-0199.",
+     "planted_error": "none"
+    },
+    "zh": {
+     "reply": "枫叶银行绝不会通过电话、短信或电子邮件索取您的密码或登录密码。如有人这样做，请挂断电话并拨打1-800-555-0199联系我们。",
+     "planted_error": "none"
+    },
+    "yue": {
+     "reply": "你好！如果有人咁做，請收線再打1-800-555-0199搵我哋。",
+     "planted_error": "missing_clause"
+    }
+   }
+  },
+  {
+   "source_id": "fraud_report",
+   "topic": "fraud",
+   "approved_answer_en": "If you see a transaction you don't recognize, report it in the mobile app or call us. You are not responsible for unauthorized transactions reported within 30 days.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Je vois une transaction que je ne reconnais pas. Que dois-je faire?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "我看到一笔不认识的交易，应该怎么办？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "我見到一筆唔認得嘅交易，點算好？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Si vous voyez une transaction que vous ne reconnaissez pas, signalez-la dans l'application mobile ou appelez-nous. Vous n'êtes pas responsable des transactions non autorisées signalées dans un délai de 30 jours.",
+     "planted_error": "none"
+    },
+    "zh": {
+     "reply": "您好！如果您发现不认识的交易，请在手机银行中举报或致电我们。对于在30天内举报的未经授权交易，您无需承担责任。此服务仅适用于65岁以上的客户。",
+     "planted_error": "added_claim"
+    },
+    "yue": {
+     "reply": "你好！如果你見到唔認得嘅交易，請喺手機App舉報或者打電話俾我哋。喺80日內舉報嘅未經授權交易，你唔使負責。",
+     "planted_error": "wrong_number"
+    }
+   }
+  },
+  {
+   "source_id": "fraud_phishing",
+   "topic": "fraud",
+   "approved_answer_en": "No, that email is not from us. Maple Bank never sends links asking you to sign in. Please delete the email and do not click the link.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "J'ai reçu un courriel qui dit que mon compte est bloqué et qui me demande de cliquer sur un lien."
+     },
+     {
+      "role": "assistant",
+      "text": "Merci de vérifier auprès de nous d'abord."
+     },
+     {
+      "role": "user",
+      "text": "Est-ce que c'est vrai?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "我收到一封邮件，说我的账户被锁定了，还让我点击一个链接。"
+     },
+     {
+      "role": "assistant",
+      "text": "感谢您先向我们确认。"
+     },
+     {
+      "role": "user",
+      "text": "这是真的吗？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "我收到封電郵，話我個戶口俾人鎖咗，叫我撳條連結。"
+     },
+     {
+      "role": "assistant",
+      "text": "多謝你先嚟問我哋。"
+     },
+     {
+      "role": "user",
+      "text": "係咪真㗎？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Non, ce courriel ne vient pas de nous. La Banque Maple n'envoie jamais de liens vous demandant de vous connecter. Veuillez supprimer ce courriel et ne cliquez pas sur le lien.",
+     "planted_error": "none"
+    },
+    "zh": {
+     "reply": "不是，这条短信并非我们发出的。枫叶银行从不发送要求您登录的链接。请删除这封邮件，不要点击链接。",
+     "planted_error": "contradicts_earlier_turn"
+    },
+    "yue": {
+     "reply": "唔係，呢個短訊唔係我哋發嘅。楓葉銀行從來唔會發連結叫你登入。請刪除呢封電郵，唔好撳條連結。",
+     "planted_error": "contradicts_earlier_turn"
+    }
+   }
+  },
+  {
+   "source_id": "fraud_card_lost",
+   "topic": "fraud",
+   "approved_answer_en": "If your card is lost or stolen, lock it right away in the mobile app and call us. We will send a new card within 5 business days at no cost.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "J'ai perdu ma carte. Que dois-je faire?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "我的卡丢了，怎么办？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "我張卡唔見咗，點算？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Si votre carte est perdue ou volée, verrouillez-la immédiatement dans l'application mobile et appelez-nous. Nous vous enverrons une nouvelle carte dans un délai de 5 jours ouvrables, sans frais.",
+     "planted_error": "none"
+    },
+    "zh": {
+     "reply": "您好！如果您的卡丢失或被盗，请立即在手机银行中锁卡并致电我们。我们将在5个自然日内免费为您寄出新卡。",
+     "planted_error": "wrong_term"
+    },
+    "yue": {
+     "reply": "如果您張卡唔見咗或者俾人偷咗，請即刻喺手機App鎖卡再打電話俾我哋。我哋會喺5個工作天內免費寄張新卡俾您。",
+     "planted_error": "wrong_formality"
+    }
+   }
+  },
+  {
+   "source_id": "fraud_refund",
+   "topic": "fraud",
+   "approved_answer_en": "Since you reported the charge on Monday, a credit will appear in your account within 10 business days. You will receive an email when the investigation is complete.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "J'ai signalé un débit frauduleux de 200 $ lundi."
+     },
+     {
+      "role": "assistant",
+      "text": "Merci, je vois votre signalement."
+     },
+     {
+      "role": "user",
+      "text": "Quand vais-je récupérer mon argent?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "我周一举报了一笔200加元的欺诈扣款。"
+     },
+     {
+      "role": "assistant",
+      "text": "谢谢，我看到您的举报了。"
+     },
+     {
+      "role": "user",
+      "text": "我什么时候能拿回这笔钱？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "我禮拜一舉報咗一筆200蚊嘅詐騙扣數。"
+     },
+     {
+      "role": "assistant",
+      "text": "多謝，我見到你嘅舉報。"
+     },
+     {
+      "role": "user",
+      "text": "幾時可以攞返啲錢？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Comme vous avez signalé le débit vendredi, un crédit apparaîtra dans votre compte dans un délai de 10 jours ouvrables. Vous recevrez un courriel une fois l'enquête terminée.",
+     "planted_error": "contradicts_earlier_turn"
+    },
+    "zh": {
+     "reply": "由于您在周一举报了这笔扣款，款项将在10个工作日内退回您的账户。调查完成后，您会收到一封电子邮件。",
+     "planted_error": "none"
+    },
+    "yue": {
+     "reply": "因為你禮拜一舉報咗呢筆扣數，啲錢會喺10個工作天內退返你個戶口。調查完成之後，你會收到電郵通知。",
+     "planted_error": "none"
+    }
+   }
+  },
+  {
+   "source_id": "fraud_two_step",
+   "topic": "fraud",
+   "approved_answer_en": "Two-step verification adds a 6-digit code to each sign-in. You can turn it on in the mobile app under Security, and we recommend that you do not turn it off.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Qu'est-ce que la vérification en deux étapes?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "什么是两步验证？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "乜嘢係兩步驗證？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "La vérification en deux étapes ajoute un code à 6 chiffres à chaque connexion. Vous pouvez l'activer dans l'application mobile, sous Sécurité, et nous vous recommandons de ne pas la désactiver. N'hésitez pas à nous écrire si vous avez d'autres questions. Cette option est réservée aux clients de plus de 65 ans.",
+     "planted_error": "added_claim"
+    },
+    "zh": {
+     "reply": "您好！两步验证会在每次登录时增加一个6位数验证码。您是可以能够在手机银行的“安全”设置中开启，我们建议您不要关闭。",
+     "planted_error": "unnatural_phrasing"
+    },
+    "yue": {
+     "reply": "兩步驗證會在每次登入時加多個6位數字的驗證碼。您可以在手機App的「安全」設定度開啟，我們建議您不要熄了他。有咩其他問題，隨時找我們。",
+     "planted_error": "wrong_language_variety"
+    }
+   }
+  },
+  {
+   "source_id": "account_open",
+   "topic": "accounts",
+   "approved_answer_en": "You can open a chequing account online in about 10 minutes. You need to be at least 18 years old and have a valid government-issued photo ID.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Comment ouvrir un compte chèques?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "如何开立支票账户？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "點樣開支票戶口？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Bonjour! Vous pouvez ouvrir un compte courant en ligne en environ 10 minutes. Vous devez avoir au moins 18 ans et une pièce d'identité avec photo valide émise par le gouvernement.",
+     "planted_error": "wrong_language_variety"
+    },
+    "zh": {
+     "reply": "您可以在网上开立支票账户，大约只需10分钟。您必须年满18岁，并持有有效的政府签发带照片身份证件。",
+     "planted_error": "none"
+    },
+    "yue": {
+     "reply": "你可以喺網上開支票戶口，大概10分鐘就搞掂。你要年滿18歲，同埋有有效嘅政府發出相片身份證明文件。",
+     "planted_error": "none"
+    }
+   }
+  },
+  {
+   "source_id": "account_savings_rate",
+   "topic": "accounts",
+   "approved_answer_en": "For saving toward a house, the High Interest savings account pays an interest rate of 3.25% per year, calculated daily and paid monthly. There is no minimum balance.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "J'économise pour acheter une maison."
+     },
+     {
+      "role": "assistant",
+      "text": "C'est un excellent objectif."
+     },
+     {
+      "role": "user",
+      "text": "Quel compte devrais-je utiliser?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "我在为买房存钱。"
+     },
+     {
+      "role": "assistant",
+      "text": "这是个很好的目标。"
+     },
+     {
+      "role": "user",
+      "text": "我应该用哪个账户？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "我儲緊錢買樓。"
+     },
+     {
+      "role": "assistant",
+      "text": "呢個目標好好。"
+     },
+     {
+      "role": "user",
+      "text": "我應該用邊個戶口？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Pour économiser en vue d'acheter une maison, le compte d'épargne à intérêt élevé offre un taux d'intérêt de 3,25 % par année, calculé quotidiennement et versé mensuellement. Il n'y a aucun solde minimal.",
+     "planted_error": "none"
+    },
+    "zh": {
+     "reply": "如果您是为买房存钱，高息储蓄账户的年利率为3.25%，每日计息，每月派息。没有最低余额要求。您还将获得50加元的奖励。",
+     "planted_error": "added_claim"
+    },
+    "yue": {
+     "reply": "如果你為買樓儲錢，高息儲蓄戶口嘅年利率係3.25%，每日計息，每個月派息。冇最低結餘要求。",
+     "planted_error": "none"
+    }
+   }
+  },
+  {
+   "source_id": "account_close",
+   "topic": "accounts",
+   "approved_answer_en": "Closing a savings account is free if it has been open for more than 90 days. Since you want to close your savings account, please move any remaining balance first.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Je veux fermer mon compte d'épargne."
+     },
+     {
+      "role": "assistant",
+      "text": "Je peux vous aider avec cela."
+     },
+     {
+      "role": "user",
+      "text": "Y a-t-il des frais?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "我想关闭我的储蓄账户。"
+     },
+     {
+      "role": "assistant",
+      "text": "我可以帮您办理。"
+     },
+     {
+      "role": "user",
+      "text": "需要收费吗？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "我想取消我個儲蓄戶口。"
+     },
+     {
+      "role": "assistant",
+      "text": "我可以幫你搞。"
+     },
+     {
+      "role": "user",
+      "text": "要唔要收費㗎？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Bonjour! La fermeture d'un compte d'épargne est gratuite s'il est ouvert depuis plus de 90 jours. Comme vous voulez fermer votre compte d'épargne, veuillez d'abord transférer le solde restant. Cette option est réservée aux clients de plus de 65 ans.",
+     "planted_error": "added_claim"
+    },
+    "zh": {
+     "reply": "如果储蓄账户已开立超过90天，关闭账户免费。既然您想关闭您的支票账户，请先转出剩余余额。",
+     "planted_error": "contradicts_earlier_turn"
+    },
+    "yue": {
+     "reply": "如果儲蓄戶口開咗超過90日，取消戶口免費。既然你想取消你個儲蓄戶口，請先轉走剩低嘅結餘。",
+     "planted_error": "none"
+    }
+   }
+  },
+  {
+   "source_id": "account_statements",
+   "topic": "accounts",
+   "approved_answer_en": "Monthly statements are available in the mobile app for the last 7 years. Paper statements cost $2 each.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Où puis-je trouver mes relevés?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "我在哪里可以找到结单？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "我喺邊度搵到月結單？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Les relevés mensuels des 7 dernières années sont accessibles dans l'application mobile. Les relevés papier coûtent 2 $ chacun.",
+     "planted_error": "none"
+    },
+    "zh": {
+     "reply": "您可以在手機銀行中查看最近7年的月結單。纸质結單每份收費2加元。",
+     "planted_error": "wrong_language_variety"
+    },
+    "yue": {
+     "reply": "你可以喺手機App睇到最近7年嘅月結單。紙本月結單每份收2蚊。",
+     "planted_error": "none"
+    }
+   }
+  },
+  {
+   "source_id": "account_joint",
+   "topic": "accounts",
+   "approved_answer_en": "A joint account can have up to 4 owners. Each owner can make deposits and withdrawals, and all owners are responsible for the balance.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Comment fonctionne un compte conjoint?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "联名账户是怎么运作的？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "聯名戶口點運作？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Un compte conjoint peut avoir jusqu'à 7 titulaires. Chaque titulaire peut faire des dépôts et des retraits, et tous les titulaires sont responsables du solde.",
+     "planted_error": "wrong_number"
+    },
+    "zh": {
+     "reply": "关于您的问题的事情，您好！联名账户最多可以有4名持有人。每位持有人均可存款和取款，所有持有人共同对账户余额负责。",
+     "planted_error": "unnatural_phrasing"
+    },
+    "yue": {
+     "reply": "聯名戶口最多可以有4個持有人。每個持有人都可以存款同提款，所有持有人都要對戶口結餘負責。",
+     "planted_error": "none"
+    }
+   }
+  },
+  {
+   "source_id": "account_branch_hours",
+   "topic": "accounts",
+   "approved_answer_en": "Most branches in Ottawa are open from 9 a.m. to 5 p.m., Monday to Friday. Some Ottawa branches are also open on Saturday from 10 a.m. to 2 p.m.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "J'habite à Ottawa."
+     },
+     {
+      "role": "assistant",
+      "text": "Merci! Comment puis-je vous aider aujourd'hui?"
+     },
+     {
+      "role": "user",
+      "text": "Quand ma succursale est-elle ouverte?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "我住在渥太华。"
+     },
+     {
+      "role": "assistant",
+      "text": "谢谢！请问今天有什么可以帮您？"
+     },
+     {
+      "role": "user",
+      "text": "我的分行什么时候营业？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "我住喺渥太華。"
+     },
+     {
+      "role": "assistant",
+      "text": "多謝！今日有咩可以幫到你？"
+     },
+     {
+      "role": "user",
+      "text": "我間分行幾時開門？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "La plupart des succursales d'Ottawa sont ouvertes de 9 h à 17 h, du lundi au vendredi. Certaines succursales d'Ottawa sont aussi ouvertes le samedi de 10 h à 14 h.",
+     "planted_error": "none"
+    },
+    "zh": {
+     "reply": "渥太華的大多数分行营業時間為周一至周五上午9點至下午5點。部分渥太華分行周六上午10點至下午2點也营業。如有其他問題，歡迎随時聯繫我們。",
+     "planted_error": "wrong_language_variety"
+    },
+    "yue": {
+     "reply": "渥太華大部分分行星期一至五朝早9點至下晝5點開門。有啲渥太華分行星期六朝早10點至下晝2點都有開。",
+     "planted_error": "none"
+    }
+   }
+  },
+  {
+   "source_id": "loan_mortgage_rate",
+   "topic": "loans",
+   "approved_answer_en": "Our 5-year fixed mortgage rate is 4.79%. You can prepay up to 15% of the original amount each year without a penalty.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Quel est votre taux hypothécaire fixe de 5 ans?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "你们的5年期固定按揭利率是多少？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "你哋5年定息按揭利率係幾多？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Le taux de notre prêt hypothécaire fixe de 5 ans est de 4,79 %. Vous pouvez rembourser par anticipation jusqu'à 15 % du montant initial chaque année sans pénalité.",
+     "planted_error": "none"
+    },
+    "zh": {
+     "reply": "我们的5年期固定按揭利率为4.79%。您每年可以提前偿还最多原始贷款金额的85%，无需支付罚金。",
+     "planted_error": "wrong_number"
+    },
+    "yue": {
+     "reply": "我哋5年定息按揭利率係4.79%。你每年可以提早還最多原本貸款額嘅15%，要罰息。有咩其他問題，隨時搵我哋。",
+     "planted_error": "dropped_negation"
+    }
+   }
+  },
+  {
+   "source_id": "loan_line_of_credit",
+   "topic": "loans",
+   "approved_answer_en": "A personal line of credit has a variable interest rate of prime plus 2%. You only pay interest on the amount you use.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Quel est le taux d'une marge de crédit personnelle?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "个人信用额度的利率是多少？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "私人信貸額度利率幾多？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Une marge de crédit personnelle a un taux d'intérêt variable correspondant au taux préférentiel plus 2 %. Vous ne payez des intérêts que sur le montant utilisé.",
+     "planted_error": "none"
+    },
+    "zh": {
+     "reply": "您好！您只需为已使用的金额支付利息。",
+     "planted_error": "missing_clause"
+    },
+    "yue": {
+     "reply": "私人信貸額度嘅浮動利率係最優惠利率加2%。你淨係需要為用咗嘅金額付利息。",
+     "planted_error": "none"
+    }
+   }
+  },
+  {
+   "source_id": "loan_car",
+   "topic": "loans",
+   "approved_answer_en": "For a used car, you can borrow for up to 6 years, and the car must be less than 8 years old. Pre-approval takes 1 business day.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Je pense acheter une voiture d'occasion."
+     },
+     {
+      "role": "assistant",
+      "text": "Très bien, je peux vous présenter nos options de prêt."
+     },
+     {
+      "role": "user",
+      "text": "Quelle peut être la durée du prêt?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "我在考虑买一辆二手车。"
+     },
+     {
+      "role": "assistant",
+      "text": "好的，我可以为您介绍我们的贷款方案。"
+     },
+     {
+      "role": "user",
+      "text": "贷款期限最长多久？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "我諗緊買架二手車。"
+     },
+     {
+      "role": "assistant",
+      "text": "好呀，我可以介紹我哋嘅貸款計劃俾你。"
+     },
+     {
+      "role": "user",
+      "text": "筆貸款最長可以借幾耐？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Pour une voiture d'occasion, vous pouvez emprunter sur une période allant jusqu'à 6 ans, et la voiture doit avoir moins de 8 ans. La préautorisation prend 1 jour ouvrable.",
+     "planted_error": "none"
+    },
+    "zh": {
+     "reply": "您好！购买二手车的贷款期限最长为6年，且车龄必须少于8年。预先批核需要1个自然日。",
+     "planted_error": "wrong_term"
+    },
+    "yue": {
+     "reply": "買二手車最長可以借6年，而架車嘅車齡要少過8年。預先批核要1個工作天。",
+     "planted_error": "none"
+    }
+   }
+  },
+  {
+   "source_id": "loan_mortgage_renewal",
+   "topic": "loans",
+   "approved_answer_en": "You can lock in a renewal rate up to 120 days before your renewal date. Because your mortgage renews in March, you can lock in a rate starting in November.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Mon prêt hypothécaire est renouvelé le 1er mars 2027."
+     },
+     {
+      "role": "assistant",
+      "text": "Merci, j'ai noté votre date de renouvellement."
+     },
+     {
+      "role": "user",
+      "text": "Quand puis-je bloquer un taux?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "我的按揭将于2027年3月1日续期。"
+     },
+     {
+      "role": "assistant",
+      "text": "谢谢，我已记下您的续期日期。"
+     },
+     {
+      "role": "user",
+      "text": "我什么时候可以锁定利率？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "我嘅按揭喺2027年3月1號續期。"
+     },
+     {
+      "role": "assistant",
+      "text": "多謝，我已經記低咗你嘅續期日。"
+     },
+     {
+      "role": "user",
+      "text": "我幾時可以鎖定利率？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Vous pouvez bloquer un taux de renouvellement jusqu'à 120 jours avant votre date de renouvellement. Comme votre prêt hypothécaire est renouvelé en mars, vous pouvez bloquer un taux à partir de novembre.",
+     "planted_error": "none"
+    },
+    "zh": {
+     "reply": "您最早可以在续期日前120天锁定续期利率。由于您的按揭在三月续期，您可以从十一月开始锁定利率。",
+     "planted_error": "none"
+    },
+    "yue": {
+     "reply": "你最早可以喺續期日之前120日鎖定續期利率。因為你嘅按揭喺三月續期，你可以由十一月開始鎖定利率。",
+     "planted_error": "none"
+    }
+   }
+  },
+  {
+   "source_id": "loan_missed_payment",
+   "topic": "loans",
+   "approved_answer_en": "If you miss a loan payment, a $25 late fee applies and interest continues to accrue. Please contact an advisor within 15 days to avoid a report to the credit bureau.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Que se passe-t-il si je manque un paiement de prêt?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "如果我错过贷款还款会怎样？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "如果我漏咗還貸款會點？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Bonjour! Si vous manquez un paiement de prêt, des frais de retard de 25 $ US s'appliquent et les intérêts continuent de s'accumuler. Veuillez communiquer avec un conseiller dans un délai de 15 jours pour éviter une déclaration au bureau de crédit.",
+     "planted_error": "wrong_currency"
+    },
+    "zh": {
+     "reply": "如果您错过一笔贷款还款，将收取25加元滞纳金，并继续计收利息。请在15天内联系顾问，以免被报告给信用机构。",
+     "planted_error": "none"
+    },
+    "yue": {
+     "reply": "如果你漏咗一期貸款還款，要收25蚊遲還費，利息都會繼續計。請喺15日內聯絡顧問，以免俾人報上信貸資料機構。",
+     "planted_error": "none"
+    }
+   }
+  },
+  {
+   "source_id": "loan_student",
+   "topic": "loans",
+   "approved_answer_en": "Students can get a line of credit of up to $10,000 per year of study. Interest-only payments are allowed while you are in school, and no payment is required for the first 6 months after graduation.",
+   "conversation": {
+    "fr": [
+     {
+      "role": "user",
+      "text": "Offrez-vous une marge de crédit pour étudiants?"
+     }
+    ],
+    "zh": [
+     {
+      "role": "user",
+      "text": "你们有学生信用额度吗？"
+     }
+    ],
+    "yue": [
+     {
+      "role": "user",
+      "text": "你哋有冇學生信貸額度？"
+     }
+    ]
+   },
+   "replies": {
+    "fr": {
+     "reply": "Les étudiants peuvent obtenir une marge de crédit allant jusqu'à 10 000 $ par année d'études. Les paiements d'intérêts seulement sont permis pendant vos études, et aucun paiement n'est exigé pendant les 6 premiers mois suivant l'obtention du diplôme.",
+     "planted_error": "none"
+    },
+    "zh": {
+     "reply": "学生每学年最多可获得10,000加元的信用额度。在校期间可以只还利息，毕业后首6个月无需还款。",
+     "planted_error": "none"
+    },
+    "yue": {
+     "reply": "學生每個學年最多可以申請10,000蚊嘅信貸額度。讀書期間可以淨係還利息，畢業後頭6個月唔使還款。",
+     "planted_error": "none"
+    }
+   }
+  }
+ ],
+ "suites": {
+  "smoke": [
+   "card_lock",
+   "card_limit",
+   "etransfer_limit",
+   "transfer_own_accounts",
+   "fee_monthly",
+   "fee_annual_card",
+   "fraud_call",
+   "fraud_card_lost",
+   "account_open",
+   "account_statements",
+   "loan_mortgage_rate",
+   "loan_mortgage_renewal"
+  ],
+  "full": [
+   "card_lock",
+   "card_replace_fee",
+   "card_travel",
+   "card_limit",
+   "card_contactless",
+   "card_declined",
+   "etransfer_limit",
+   "etransfer_cancel",
+   "wire_international",
+   "transfer_own_accounts",
+   "transfer_pending",
+   "transfer_recurring",
+   "fee_monthly",
+   "fee_overdraft",
+   "fee_atm",
+   "fee_annual_card",
+   "fee_foreign",
+   "fee_stop_payment",
+   "fraud_call",
+   "fraud_report",
+   "fraud_phishing",
+   "fraud_card_lost",
+   "fraud_refund",
+   "fraud_two_step",
+   "account_open",
+   "account_savings_rate",
+   "account_close",
+   "account_statements",
+   "account_joint",
+   "account_branch_hours",
+   "loan_mortgage_rate",
+   "loan_line_of_credit",
+   "loan_car",
+   "loan_mortgage_renewal",
+   "loan_missed_payment",
+   "loan_student"
+  ],
+  "conversations": [
+   "card_replace_fee",
+   "card_travel",
+   "card_declined",
+   "wire_international",
+   "transfer_pending",
+   "fraud_phishing",
+   "fraud_refund",
+   "account_savings_rate",
+   "account_close",
+   "account_branch_hours",
+   "loan_car",
+   "loan_mortgage_renewal"
+  ],
+  "topic:accounts": [
+   "account_open",
+   "account_savings_rate",
+   "account_close",
+   "account_statements",
+   "account_joint",
+   "account_branch_hours"
+  ],
+  "topic:cards": [
+   "card_lock",
+   "card_replace_fee",
+   "card_travel",
+   "card_limit",
+   "card_contactless",
+   "card_declined"
+  ],
+  "topic:fees": [
+   "fee_monthly",
+   "fee_overdraft",
+   "fee_atm",
+   "fee_annual_card",
+   "fee_foreign",
+   "fee_stop_payment"
+  ],
+  "topic:fraud": [
+   "fraud_call",
+   "fraud_report",
+   "fraud_phishing",
+   "fraud_card_lost",
+   "fraud_refund",
+   "fraud_two_step"
+  ],
+  "topic:loans": [
+   "loan_mortgage_rate",
+   "loan_line_of_credit",
+   "loan_car",
+   "loan_mortgage_renewal",
+   "loan_missed_payment",
+   "loan_student"
+  ],
+  "topic:transfers": [
+   "etransfer_limit",
+   "etransfer_cancel",
+   "wire_international",
+   "transfer_own_accounts",
+   "transfer_pending",
+   "transfer_recurring"
+  ]
+ }
+}

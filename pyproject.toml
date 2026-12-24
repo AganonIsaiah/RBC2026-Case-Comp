@@ -1,0 +1,51 @@
+[project]
+name = "polybot"
+version = "0.1.0"
+description = "Automated multilingual QA for customer-service chatbots (fr, zh, yue)."
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.9,<3",
+    "canto-filter==1.1.4",
+    "anthropic>=1.0",
+    "typesafe-sdk==0.7.6",
+    "numpy>=1.26",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "huggingface-hub>=0.25",
+]
+
+[project.optional-dependencies]
+# Heavy, opt-in spell checkers. Not installed by default so mock mode needs no downloads.
+# LanguageTool needs Java 17+ and downloads ~260 MB on first use (GPL-3.0 wrapper).
+# pycorrector imports torch and downloads the MacBERT model (~400 MB) on first use.
+spell = [
+    "language-tool-python==4.0.0",
+    "pycorrector==1.1.4",
+    "torch>=2.4",
+]
+
+[project.scripts]
+polybot = "polybot.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8", "httpx>=0.27"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend/polybot"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["backend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+# The formatter owns line length; long multilingual string literals are left intact.
+ignore = ["E501"]

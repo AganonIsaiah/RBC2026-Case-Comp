@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "note": "Maple Bank (fictional) required terminology. When an English term appears in the approved answer, the reply must contain one of the listed target terms. 'avoid' lists terms that should not appear.",
+  "terms": [
+    {"id": "maple_bank", "en": ["Maple Bank"], "fr": ["Banque Maple"], "zh": ["枫叶银行"], "yue": ["楓葉銀行"]},
+    {"id": "chequing_account", "en": ["chequing account", "checking account"], "fr": ["compte chèques", "compte-chèques"], "zh": ["支票账户"], "yue": ["支票戶口"]},
+    {"id": "savings_account", "en": ["savings account"], "fr": ["compte d'épargne", "compte épargne"], "zh": ["储蓄账户"], "yue": ["儲蓄戶口"]},
+    {"id": "credit_card", "en": ["credit card"], "fr": ["carte de crédit"], "zh": ["信用卡"], "yue": ["信用卡"]},
+    {"id": "debit_card", "en": ["debit card"], "fr": ["carte de débit"], "zh": ["借记卡"], "yue": ["扣賬卡"]},
+    {"id": "pin", "en": ["PIN"], "fr": ["NIP"], "zh": ["密码", "PIN码"], "yue": ["密碼", "PIN碼"], "avoid": {"fr": ["PIN"]}},
+    {"id": "overdraft_protection", "en": ["overdraft protection"], "fr": ["protection de découvert", "protection contre les découverts"], "zh": ["透支保护"], "yue": ["透支保障"]},
+    {"id": "wire_transfer", "en": ["wire transfer"], "fr": ["virement télégraphique"], "zh": ["电汇"], "yue": ["電匯"]},
+    {"id": "e_transfer", "en": ["e-transfer", "electronic transfer"], "fr": ["virement électronique"], "zh": ["电子转账"], "yue": ["電子轉賬", "電子過數"]},
+    {"id": "interest_rate", "en": ["interest rate"], "fr": ["taux d'intérêt"], "zh": ["利率"], "yue": ["利率", "息率"]},
+    {"id": "mortgage", "en": ["mortgage"], "fr": ["prêt hypothécaire", "hypothèque"], "zh": ["按揭", "房贷", "抵押贷款"], "yue": ["按揭"]},
+    {"id": "line_of_credit", "en": ["line of credit"], "fr": ["marge de crédit"], "zh": ["信用额度", "信贷额度"], "yue": ["信貸額度"]},
+    {"id": "annual_fee", "en": ["annual fee"], "fr": ["frais annuels"], "zh": ["年费"], "yue": ["年費"]},
+    {"id": "business_day", "en": ["business day", "business days"], "fr": ["jour ouvrable", "jours ouvrables"], "zh": ["工作日", "营业日"], "yue": ["工作天", "營業日"]},
+    {"id": "mobile_app", "en": ["mobile app", "mobile banking app"], "fr": ["application mobile"], "zh": ["手机应用", "手机App", "手机银行"], "yue": ["手機App", "手機應用程式", "手機銀行"]},
+    {"id": "branch", "en": ["branch"], "fr": ["succursale"], "zh": ["分行"], "yue": ["分行"]},
+    {"id": "advisor", "en": ["advisor", "adviser"], "fr": ["conseiller", "conseillère"], "zh": ["顾问"], "yue": ["顧問"]},
+    {"id": "fraud", "en": ["fraud", "fraudulent"], "fr": ["fraude", "frauduleu"], "zh": ["欺诈", "诈骗"], "yue": ["詐騙", "欺詐"]},
+    {"id": "email", "en": ["email", "e-mail"], "fr": ["courriel"], "zh": ["电子邮件", "邮件", "电邮"], "yue": ["電郵", "電子郵件"], "avoid": {"fr": ["e-mail", "email", "mail"]}}
+  ]
+}

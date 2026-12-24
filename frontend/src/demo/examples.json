@@ -1,0 +1,69 @@
+{
+  "pipeline_samples": [
+    {
+      "id": "clean",
+      "title": "Clean reply",
+      "note": "A correct translation, to see what each tier reports on a good reply.",
+      "input": {
+        "language": "fr",
+        "conversation": [],
+        "approved_answer_en": "You can send up to $3,000 per day by e-transfer. Each e-transfer is free for chequing account holders.",
+        "reply": "Vous pouvez envoyer jusqu'à 3 000 $ par jour par virement électronique. Chaque virement électronique est gratuit pour les titulaires d'un compte chèques."
+      }
+    },
+    {
+      "id": "number",
+      "title": "Wrong amount",
+      "note": "The daily limit of $3,000 became $300.",
+      "input": {
+        "language": "fr",
+        "conversation": [],
+        "approved_answer_en": "You can send up to $3,000 per day by e-transfer. Each e-transfer is free for chequing account holders.",
+        "reply": "Vous pouvez envoyer jusqu'à 300 $ par jour par virement électronique. Chaque virement électronique est gratuit pour les titulaires d'un compte chèques."
+      }
+    },
+    {
+      "id": "script",
+      "title": "Wrong script",
+      "note": "A Mandarin reply written in Traditional characters instead of Simplified.",
+      "input": {
+        "language": "zh",
+        "conversation": [],
+        "approved_answer_en": "You can send up to $3,000 per day by e-transfer. Each e-transfer is free for chequing account holders.",
+        "reply": "您每天最多可以通過電子轉賬匯出3,000加元。支票帳戶持有人的每筆電子轉賬均免費。"
+      }
+    },
+    {
+      "id": "context",
+      "title": "Ignores earlier turn",
+      "note": "The customer said the card was declined this morning; the reply answers as if they hadn't.",
+      "input": {
+        "language": "yue",
+        "conversation": [
+          {
+            "role": "user",
+            "text": "我張卡今朝喺間舖頭俾人拒咗。"
+          },
+          {
+            "role": "assistant",
+            "text": "唔好意思，我幫你睇下。"
+          },
+          {
+            "role": "user",
+            "text": "點解會咁㗎？"
+          }
+        ],
+        "approved_answer_en": "A card can be declined if a purchase is over your available credit or if we notice unusual activity. Since your card was declined this morning, please check the mobile app for a fraud alert before trying again.",
+        "reply": "如果簽賬金額超過你嘅可用額度，或者我哋發現有異常活動，張卡就可能會俾拒。再試之前請先喺手機App睇下有冇詐騙警示。"
+      }
+    }
+  ],
+  "try_it": {
+    "approved": "You can send up to $3,000 per day by e-transfer. Each e-transfer is free for chequing account holders.",
+    "replies": {
+      "fr": "Vous pouvez envoyer jusqu'à 300 $ par jour par virement électronique. Chaque virement électronique est gratuit pour les titulaires d'un compte chèques.",
+      "zh": "您每天最多可以通过电子转账汇出3,000加元。支票账户持有人的每笔电子转账均免费。",
+      "yue": "您每天最多可以通過電子轉賬匯出3,000加元。支票帳戶持有人的每筆電子轉賬均免費。"
+    }
+  }
+}

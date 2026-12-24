@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+node_modules/
+dist/
+.DS_Store
+results/**/cache/
+
+data/models/*mock*
+data/models/risk_mock/
+frontend/dist/
+*.tsbuildinfo
+data/cache/
+data/polybot.sqlite*
+data/verify/
+
+
+# Proprietary headline font: supply locally, never commit.
+frontend/public/fonts/*.woff
+frontend/public/fonts/*.woff2
+frontend/public/fonts/*.otf
+frontend/public/fonts/*.ttf

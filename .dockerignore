@@ -1,0 +1,12 @@
+.git
+.venv
+.env
+**/__pycache__
+**/node_modules
+frontend/dist
+data/cache
+data/polybot.sqlite
+data/models/risk_mock
+results
+frontend/public/fonts/*.woff
+frontend/public/fonts/*.woff2

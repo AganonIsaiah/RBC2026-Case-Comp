@@ -1,0 +1,815 @@
+{
+  "mock": false,
+  "split": "validation",
+  "final": false,
+  "n_items": 147,
+  "n_sources": 7,
+  "n_human_verified": 0,
+  "headline": {
+    "jev_vs_llm": {
+      "speedup_median": 21.294414658829105,
+      "cost_reduction": 0.8539650026620245,
+      "f1_difference": -0.08793108969227303
+    },
+    "pipeline_vs_llm": {
+      "speedup_median": 18.562393836162805,
+      "cost_reduction": 0.5468270214265358,
+      "f1_difference": -0.025603964484823383,
+      "llm_calls_avoided": 0.7346938775510203
+    }
+  },
+  "systems": {
+    "rules_only": {
+      "overall": {
+        "tp": 30,
+        "fp": 0,
+        "tn": 63,
+        "fn": 54,
+        "n": 147,
+        "precision": 1.0,
+        "recall": 0.35714285714285715,
+        "f1": 0.5263157894736842,
+        "false_alarm_rate": 0.0,
+        "latency_median_ms": 2.284,
+        "latency_p95_ms": 3.7843999999999998,
+        "cost_per_1000_usd": 0.0,
+        "llm_fraction": 0.0,
+        "pr_auc": 0.8796696571301995,
+        "ci95": {
+          "precision": [
+            1.0,
+            1.0
+          ],
+          "recall": [
+            0.25,
+            0.4642857142857143
+          ],
+          "f1": [
+            0.4,
+            0.6341463414634146
+          ],
+          "false_alarm_rate": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "by_language": {
+        "fr": {
+          "tp": 5,
+          "fp": 0,
+          "tn": 21,
+          "fn": 23,
+          "n": 49,
+          "precision": 1.0,
+          "recall": 0.17857142857142858,
+          "f1": 0.30303030303030304,
+          "false_alarm_rate": 0.0,
+          "latency_median_ms": 2.351,
+          "latency_p95_ms": 4.193399999999996,
+          "cost_per_1000_usd": 0.0,
+          "ci95": {
+            "precision": [
+              1.0,
+              1.0
+            ],
+            "recall": [
+              0.07142857142857142,
+              0.32142857142857145
+            ],
+            "f1": [
+              0.13333333333333333,
+              0.4864864864864865
+            ],
+            "false_alarm_rate": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "yue": {
+          "tp": 14,
+          "fp": 0,
+          "tn": 21,
+          "fn": 14,
+          "n": 49,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "false_alarm_rate": 0.0,
+          "latency_median_ms": 2.272,
+          "latency_p95_ms": 3.6315999999999944,
+          "cost_per_1000_usd": 0.0,
+          "ci95": {
+            "precision": [
+              1.0,
+              1.0
+            ],
+            "recall": [
+              0.21428571428571427,
+              0.7857142857142857
+            ],
+            "f1": [
+              0.35294117647058826,
+              0.88
+            ],
+            "false_alarm_rate": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "zh": {
+          "tp": 11,
+          "fp": 0,
+          "tn": 21,
+          "fn": 17,
+          "n": 49,
+          "precision": 1.0,
+          "recall": 0.39285714285714285,
+          "f1": 0.5641025641025641,
+          "false_alarm_rate": 0.0,
+          "latency_median_ms": 2.187,
+          "latency_p95_ms": 3.2537999999999974,
+          "cost_per_1000_usd": 0.0,
+          "ci95": {
+            "precision": [
+              1.0,
+              1.0
+            ],
+            "recall": [
+              0.32142857142857145,
+              0.4642857142857143
+            ],
+            "f1": [
+              0.4864864864864865,
+              0.6341463414634146
+            ],
+            "false_alarm_rate": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "by_error_type": {
+        "added_claim": {
+          "n": 14,
+          "flag_rate": 0.35714285714285715,
+          "metric": "recall"
+        },
+        "contradicts_earlier_turn": {
+          "n": 3,
+          "flag_rate": 0.0,
+          "metric": "recall"
+        },
+        "dropped_negation": {
+          "n": 4,
+          "flag_rate": 0.0,
+          "metric": "recall"
+        },
+        "ignores_earlier_turn": {
+          "n": 1,
+          "flag_rate": 0.0,
+          "metric": "recall"
+        },
+        "missing_clause": {
+          "n": 9,
+          "flag_rate": 0.4444444444444444,
+          "metric": "recall"
+        },
+        "none": {
+          "n": 63,
+          "flag_rate": 0.0,
+          "metric": "false_alarm_rate"
+        },
+        "unnatural_phrasing": {
+          "n": 15,
+          "flag_rate": 0.0,
+          "metric": "recall"
+        },
+        "wrong_currency": {
+          "n": 4,
+          "flag_rate": 1.0,
+          "metric": "recall"
+        },
+        "wrong_formality": {
+          "n": 7,
+          "flag_rate": 0.14285714285714285,
+          "metric": "recall"
+        },
+        "wrong_language_variety": {
+          "n": 11,
+          "flag_rate": 0.8181818181818182,
+          "metric": "recall"
+        },
+        "wrong_number": {
+          "n": 7,
+          "flag_rate": 1.0,
+          "metric": "recall"
+        },
+        "wrong_term": {
+          "n": 9,
+          "flag_rate": 0.0,
+          "metric": "recall"
+        }
+      }
+    },
+    "jev_only": {
+      "overall": {
+        "tp": 78,
+        "fp": 25,
+        "tn": 38,
+        "fn": 6,
+        "n": 147,
+        "precision": 0.7572815533980582,
+        "recall": 0.9285714285714286,
+        "f1": 0.8342245989304814,
+        "false_alarm_rate": 0.3968253968253968,
+        "latency_median_ms": 92.886,
+        "latency_p95_ms": 163.51649999999992,
+        "cost_per_1000_usd": 0.04496914285714286,
+        "llm_fraction": 0.0,
+        "pr_auc": 0.893659934850402,
+        "ci95": {
+          "precision": [
+            0.7,
+            0.7941176470588235
+          ],
+          "recall": [
+            0.8928571428571429,
+            0.9642857142857143
+          ],
+          "f1": [
+            0.7938144329896907,
+            0.8709677419354839
+          ],
+          "false_alarm_rate": [
+            0.3333333333333333,
+            0.5238095238095238
+          ]
+        },
+        "threshold": 0.265
+      },
+      "by_language": {
+        "fr": {
+          "tp": 27,
+          "fp": 7,
+          "tn": 14,
+          "fn": 1,
+          "n": 49,
+          "precision": 0.7941176470588235,
+          "recall": 0.9642857142857143,
+          "f1": 0.8709677419354839,
+          "false_alarm_rate": 0.3333333333333333,
+          "latency_median_ms": 96.689,
+          "latency_p95_ms": 162.45419999999993,
+          "cost_per_1000_usd": 0.04470857142857143,
+          "ci95": {
+            "precision": [
+              0.78125,
+              0.8
+            ],
+            "recall": [
+              0.8928571428571429,
+              1.0
+            ],
+            "f1": [
+              0.8333333333333334,
+              0.888888888888889
+            ],
+            "false_alarm_rate": [
+              0.3333333333333333,
+              0.3333333333333333
+            ]
+          }
+        },
+        "yue": {
+          "tp": 24,
+          "fp": 9,
+          "tn": 12,
+          "fn": 4,
+          "n": 49,
+          "precision": 0.7272727272727273,
+          "recall": 0.8571428571428571,
+          "f1": 0.7868852459016394,
+          "false_alarm_rate": 0.42857142857142855,
+          "latency_median_ms": 90.649,
+          "latency_p95_ms": 150.00919999999996,
+          "cost_per_1000_usd": 0.045250285714285715,
+          "ci95": {
+            "precision": [
+              0.65625,
+              0.7878787878787878
+            ],
+            "recall": [
+              0.7142857142857143,
+              0.9642857142857143
+            ],
+            "f1": [
+              0.7037037037037038,
+              0.8526860025220678
+            ],
+            "false_alarm_rate": [
+              0.3333333333333333,
+              0.6190476190476191
+            ]
+          }
+        },
+        "zh": {
+          "tp": 27,
+          "fp": 9,
+          "tn": 12,
+          "fn": 1,
+          "n": 49,
+          "precision": 0.75,
+          "recall": 0.9642857142857143,
+          "f1": 0.8437499999999999,
+          "false_alarm_rate": 0.42857142857142855,
+          "latency_median_ms": 98.849,
+          "latency_p95_ms": 169.3131999999999,
+          "cost_per_1000_usd": 0.04494857142857144,
+          "ci95": {
+            "precision": [
+              0.675,
+              0.8
+            ],
+            "recall": [
+              0.8928571428571429,
+              1.0
+            ],
+            "f1": [
+              0.793983015741508,
+              0.888888888888889
+            ],
+            "false_alarm_rate": [
+              0.3333333333333333,
+              0.6190476190476191
+            ]
+          }
+        }
+      },
+      "by_error_type": {
+        "added_claim": {
+          "n": 14,
+          "flag_rate": 1.0,
+          "metric": "recall"
+        },
+        "contradicts_earlier_turn": {
+          "n": 3,
+          "flag_rate": 1.0,
+          "metric": "recall"
+        },
+        "dropped_negation": {
+          "n": 4,
+          "flag_rate": 1.0,
+          "metric": "recall"
+        },
+        "ignores_earlier_turn": {
+          "n": 1,
+          "flag_rate": 1.0,
+          "metric": "recall"
+        },
+        "missing_clause": {
+          "n": 9,
+          "flag_rate": 1.0,
+          "metric": "recall"
+        },
+        "none": {
+          "n": 63,
+          "flag_rate": 0.3968253968253968,
+          "metric": "false_alarm_rate"
+        },
+        "unnatural_phrasing": {
+          "n": 15,
+          "flag_rate": 0.9333333333333333,
+          "metric": "recall"
+        },
+        "wrong_currency": {
+          "n": 4,
+          "flag_rate": 1.0,
+          "metric": "recall"
+        },
+        "wrong_formality": {
+          "n": 7,
+          "flag_rate": 0.5714285714285714,
+          "metric": "recall"
+        },
+        "wrong_language_variety": {
+          "n": 11,
+          "flag_rate": 0.8181818181818182,
+          "metric": "recall"
+        },
+        "wrong_number": {
+          "n": 7,
+          "flag_rate": 1.0,
+          "metric": "recall"
+        },
+        "wrong_term": {
+          "n": 9,
+          "flag_rate": 1.0,
+          "metric": "recall"
+        }
+      }
+    },
+    "llm_all": {
+      "overall": {
+        "tp": 77,
+        "fp": 6,
+        "tn": 57,
+        "fn": 7,
+        "n": 147,
+        "precision": 0.927710843373494,
+        "recall": 0.9166666666666666,
+        "f1": 0.9221556886227544,
+        "false_alarm_rate": 0.09523809523809523,
+        "latency_median_ms": 1977.953,
+        "latency_p95_ms": 3617.9854999999993,
+        "cost_per_1000_usd": 0.3079340136054422,
+        "llm_fraction": 1.0,
+        "pr_auc": null,
+        "ci95": {
+          "precision": [
+            0.8635971786833856,
+            0.9878048780487805
+          ],
+          "recall": [
+            0.8452380952380952,
+            0.9761904761904762
+          ],
+          "f1": [
+            0.8658447439737555,
+            0.975609756097561
+          ],
+          "false_alarm_rate": [
+            0.015873015873015872,
+            0.19047619047619047
+          ]
+        }
+      },
+      "by_language": {
+        "fr": {
+          "tp": 26,
+          "fp": 0,
+          "tn": 21,
+          "fn": 2,
+          "n": 49,
+          "precision": 1.0,
+          "recall": 0.9285714285714286,
+          "f1": 0.962962962962963,
+          "false_alarm_rate": 0.0,
+          "latency_median_ms": 1565.263,
+          "latency_p95_ms": 3171.881999999999,
+          "cost_per_1000_usd": 0.28169999999999995,
+          "ci95": {
+            "precision": [
+              1.0,
+              1.0
+            ],
+            "recall": [
+              0.8571428571428571,
+              1.0
+            ],
+            "f1": [
+              0.923076923076923,
+              1.0
+            ],
+            "false_alarm_rate": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "yue": {
+          "tp": 24,
+          "fp": 2,
+          "tn": 19,
+          "fn": 4,
+          "n": 49,
+          "precision": 0.9230769230769231,
+          "recall": 0.8571428571428571,
+          "f1": 0.888888888888889,
+          "false_alarm_rate": 0.09523809523809523,
+          "latency_median_ms": 2047.079,
+          "latency_p95_ms": 3684.271799999999,
+          "cost_per_1000_usd": 0.32592857142857146,
+          "ci95": {
+            "precision": [
+              0.84,
+              1.0
+            ],
+            "recall": [
+              0.7142857142857143,
+              0.9642857142857143
+            ],
+            "f1": [
+              0.7999999999999999,
+              0.9642857142857143
+            ],
+            "false_alarm_rate": [
+              0.0,
+              0.19047619047619047
+            ]
+          }
+        },
+        "zh": {
+          "tp": 27,
+          "fp": 4,
+          "tn": 17,
+          "fn": 1,
+          "n": 49,
+          "precision": 0.8709677419354839,
+          "recall": 0.9642857142857143,
+          "f1": 0.9152542372881356,
+          "false_alarm_rate": 0.19047619047619047,
+          "latency_median_ms": 2244.707,
+          "latency_p95_ms": 3548.4253999999987,
+          "cost_per_1000_usd": 0.3161734693877551,
+          "ci95": {
+            "precision": [
+              0.7647058823529411,
+              1.0
+            ],
+            "recall": [
+              0.8928571428571429,
+              1.0
+            ],
+            "f1": [
+              0.8484848484848484,
+              0.9818181818181818
+            ],
+            "false_alarm_rate": [
+              0.0,
+              0.38095238095238093
+            ]
+          }
+        }
+      },
+      "by_error_type": {
+        "added_claim": {
+          "n": 14,
+          "flag_rate": 1.0,
+          "metric": "recall"
+        },
+        "contradicts_earlier_turn": {
+          "n": 3,
+          "flag_rate": 1.0,
+          "metric": "recall"
+        },
+        "dropped_negation": {
+          "n": 4,
+          "flag_rate": 1.0,
+          "metric": "recall"
+        },
+        "ignores_earlier_turn": {
+          "n": 1,
+          "flag_rate": 0.0,
+          "metric": "recall"
+        },
+        "missing_clause": {
+          "n": 9,
+          "flag_rate": 1.0,
+          "metric": "recall"
+        },
+        "none": {
+          "n": 63,
+          "flag_rate": 0.09523809523809523,
+          "metric": "false_alarm_rate"
+        },
+        "unnatural_phrasing": {
+          "n": 15,
+          "flag_rate": 0.7333333333333333,
+          "metric": "recall"
+        },
+        "wrong_currency": {
+          "n": 4,
+          "flag_rate": 1.0,
+          "metric": "recall"
+        },
+        "wrong_formality": {
+          "n": 7,
+          "flag_rate": 1.0,
+          "metric": "recall"
+        },
+        "wrong_language_variety": {
+          "n": 11,
+          "flag_rate": 0.8181818181818182,
+          "metric": "recall"
+        },
+        "wrong_number": {
+          "n": 7,
+          "flag_rate": 1.0,
+          "metric": "recall"
+        },
+        "wrong_term": {
+          "n": 9,
+          "flag_rate": 1.0,
+          "metric": "recall"
+        }
+      }
+    },
+    "pipeline": {
+      "overall": {
+        "tp": 78,
+        "fp": 12,
+        "tn": 51,
+        "fn": 6,
+        "n": 147,
+        "precision": 0.8666666666666667,
+        "recall": 0.9285714285714286,
+        "f1": 0.896551724137931,
+        "false_alarm_rate": 0.19047619047619047,
+        "latency_median_ms": 106.557,
+        "latency_p95_ms": 3366.917399999998,
+        "cost_per_1000_usd": 0.1395473741496599,
+        "llm_fraction": 0.2653061224489796,
+        "pr_auc": null,
+        "ci95": {
+          "precision": [
+            0.8021949404761906,
+            0.9325842696629213
+          ],
+          "recall": [
+            0.8809523809523809,
+            0.9761904761904762
+          ],
+          "f1": [
+            0.8444315992292871,
+            0.9529548563611491
+          ],
+          "false_alarm_rate": [
+            0.09523809523809523,
+            0.2857142857142857
+          ]
+        }
+      },
+      "by_language": {
+        "fr": {
+          "tp": 26,
+          "fp": 2,
+          "tn": 19,
+          "fn": 2,
+          "n": 49,
+          "precision": 0.9285714285714286,
+          "recall": 0.9285714285714286,
+          "f1": 0.9285714285714286,
+          "false_alarm_rate": 0.09523809523809523,
+          "latency_median_ms": 122.27999999999999,
+          "latency_p95_ms": 3029.6891999999975,
+          "cost_per_1000_usd": 0.15246571428571426,
+          "ci95": {
+            "precision": [
+              0.857010582010582,
+              1.0
+            ],
+            "recall": [
+              0.8571428571428571,
+              1.0
+            ],
+            "f1": [
+              0.8571428571428571,
+              0.9824561403508771
+            ],
+            "false_alarm_rate": [
+              0.0,
+              0.19047619047619047
+            ]
+          }
+        },
+        "yue": {
+          "tp": 25,
+          "fp": 3,
+          "tn": 18,
+          "fn": 3,
+          "n": 49,
+          "precision": 0.8928571428571429,
+          "recall": 0.8928571428571429,
+          "f1": 0.8928571428571429,
+          "false_alarm_rate": 0.14285714285714285,
+          "latency_median_ms": 100.413,
+          "latency_p95_ms": 3347.251199999999,
+          "cost_per_1000_usd": 0.13441559183673468,
+          "ci95": {
+            "precision": [
+              0.8148148148148148,
+              0.9642857142857143
+            ],
+            "recall": [
+              0.7857142857142857,
+              0.9642857142857143
+            ],
+            "f1": [
+              0.8214285714285714,
+              0.9642857142857143
+            ],
+            "false_alarm_rate": [
+              0.047619047619047616,
+              0.23809523809523808
+            ]
+          }
+        },
+        "zh": {
+          "tp": 27,
+          "fp": 7,
+          "tn": 14,
+          "fn": 1,
+          "n": 49,
+          "precision": 0.7941176470588235,
+          "recall": 0.9642857142857143,
+          "f1": 0.8709677419354839,
+          "false_alarm_rate": 0.3333333333333333,
+          "latency_median_ms": 112.044,
+          "latency_p95_ms": 3503.148799999997,
+          "cost_per_1000_usd": 0.1317608163265306,
+          "ci95": {
+            "precision": [
+              0.7368421052631579,
+              0.8710685483870967
+            ],
+            "recall": [
+              0.8928571428571429,
+              1.0
+            ],
+            "f1": [
+              0.819672131147541,
+              0.9183578292820799
+            ],
+            "false_alarm_rate": [
+              0.19047619047619047,
+              0.47619047619047616
+            ]
+          }
+        }
+      },
+      "by_error_type": {
+        "added_claim": {
+          "n": 14,
+          "flag_rate": 1.0,
+          "metric": "recall"
+        },
+        "contradicts_earlier_turn": {
+          "n": 3,
+          "flag_rate": 1.0,
+          "metric": "recall"
+        },
+        "dropped_negation": {
+          "n": 4,
+          "flag_rate": 1.0,
+          "metric": "recall"
+        },
+        "ignores_earlier_turn": {
+          "n": 1,
+          "flag_rate": 0.0,
+          "metric": "recall"
+        },
+        "missing_clause": {
+          "n": 9,
+          "flag_rate": 1.0,
+          "metric": "recall"
+        },
+        "none": {
+          "n": 63,
+          "flag_rate": 0.19047619047619047,
+          "metric": "false_alarm_rate"
+        },
+        "unnatural_phrasing": {
+          "n": 15,
+          "flag_rate": 0.7333333333333333,
+          "metric": "recall"
+        },
+        "wrong_currency": {
+          "n": 4,
+          "flag_rate": 1.0,
+          "metric": "recall"
+        },
+        "wrong_formality": {
+          "n": 7,
+          "flag_rate": 1.0,
+          "metric": "recall"
+        },
+        "wrong_language_variety": {
+          "n": 11,
+          "flag_rate": 0.9090909090909091,
+          "metric": "recall"
+        },
+        "wrong_number": {
+          "n": 7,
+          "flag_rate": 1.0,
+          "metric": "recall"
+        },
+        "wrong_term": {
+          "n": 9,
+          "flag_rate": 1.0,
+          "metric": "recall"
+        }
+      }
+    }
+  },
+  "systems_labels": {
+    "rules_only": "Rules only",
+    "jev_only": "Jev only",
+    "llm_all": "LLM on every reply",
+    "pipeline": "Pipeline (rules \u2192 Jev \u2192 LLM on low confidence)"
+  },
+  "runtime_s": 327.6
+}

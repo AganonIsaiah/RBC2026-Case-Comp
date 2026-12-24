@@ -1,0 +1,12 @@
+services:
+  polybot:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Mock mode by default: no keys, no downloads, results labelled demo data.
+      POLYBOT_MODE: ${POLYBOT_MODE:-mock}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      TYPESAFE_API_KEY: ${TYPESAFE_API_KEY:-}
+    volumes:
+      - ./results:/app/results

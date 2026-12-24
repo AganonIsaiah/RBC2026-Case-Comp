@@ -1,0 +1,36 @@
+{
+  "created_utc": "2026-12-24T19:12:33.007927+00:00",
+  "mode": "live",
+  "seed": 13,
+  "split": "validation",
+  "dataset_hash": "e18ab10b9a8aac81",
+  "n_items_total": 756,
+  "models": {
+    "jev_requested": "jev-1.16.0",
+    "jev_answered": [
+      "jev-1.16.0"
+    ],
+    "llm": "claude-haiku-5-5",
+    "llm_effort": "medium"
+  },
+  "prices_usd_per_mtok": {
+    "jev_input": 0.042,
+    "llm_input_output": [
+      0.1,
+      0.5
+    ]
+  },
+  "thresholds": {
+    "router": {
+      "CONFIDENT_YES": 0.7,
+      "CONFIDENT_NO": 0.3,
+      "TONE_GOOD": 0.6,
+      "CHOICE_NONE": 0.67
+    },
+    "jev_only": 0.265
+  },
+  "bootstrap": {
+    "n": 1000,
+    "grouped_by": "source_id"
+  }
+}
