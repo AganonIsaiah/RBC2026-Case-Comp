@@ -166,20 +166,3 @@ class Store:
             ("approved" if decision == "approve" else "rejected", eid),
         )
         return self.get_evaluation(eid)  # type: ignore[return-value]
-
-    def export_decisions(self, path: Path) -> int:
-        """Every decision with its input, as JSONL. Export only: nothing is retrained."""
-        rows = self._all(
-            "SELECT d.*, e.payload FROM decisions d JOIN evaluations e ON e.id = d.evaluation_id ORDER BY d.id"
-        )
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open("w", encoding="utf-8") as f:
-            for r in rows:
-                payload = json.loads(r["payload"])
-                f.write(json.dumps({
-                    "evaluation_id": r["evaluation_id"], "decision": r["decision"], "reason": r["reason"],
-                    "corrected_text": r["corrected_text"], "reviewer": r["reviewer"], "decided_at": r["created_at"],
-                    "input": payload["input"], "bot_recommendation": payload["recommendation"],
-                    "label": "clean" if r["decision"] == "approve" else "error",
-                }, ensure_ascii=False) + "\n")  # fmt: skip
-        return len(rows)

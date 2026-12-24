@@ -23,7 +23,7 @@ class RuleSignals:
 
 
 def rule_signals(inp: EvalInput) -> RuleSignals:
-    r = run_rules(inp, settings=Settings(mode="mock", spellcheck="off"), spellers={})
+    r = run_rules(inp, settings=Settings(mode="mock"))
     counts = {(d, s): 0 for d in Dimension for s in Severity}
     types: dict[ErrorType, int] = {}
     for f in r.findings:

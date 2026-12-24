@@ -144,7 +144,6 @@ export interface BenchmarkResponse {
     final: boolean;
     n_items: number;
     n_sources: number;
-    n_human_verified: number;
     systems_labels: Record<string, string>;
     systems: Record<
       string,

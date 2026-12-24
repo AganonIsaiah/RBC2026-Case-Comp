@@ -4,13 +4,12 @@ from __future__ import annotations
 
 import time
 from collections import Counter
-from collections.abc import Callable, Mapping
+from collections.abc import Callable
 
 from polybot.config import Settings, load_settings
 from polybot.rules.glossary import Glossary, check_glossary, load_glossary
 from polybot.rules.language import check_formality, check_language
 from polybot.rules.numbers import DiffKind, Mention, NumberDiff, compare, extract
-from polybot.rules.spelling import Speller, get_spellers
 from polybot.schemas import (
     Dimension,
     ErrorType,
@@ -75,7 +74,6 @@ def run_rules(
     *,
     settings: Settings | None = None,
     glossary: Glossary | None = None,
-    spellers: Mapping[Language, Speller] | None = None,
 ) -> TierResult:
     """Run every tier-1 check. A crashing check is recorded and marks the tier as failed;
     it is never treated as a pass."""
@@ -111,27 +109,6 @@ def run_rules(
     run("glossary", glossary_check)
     run("language", lambda: check_language(inp.reply, inp.language))
     run("formality", lambda: check_formality(inp.reply, inp.language))
-
-    skip_reason: str | None = None
-    if spellers is None:
-        try:
-            spellers, skip_reason = get_spellers(settings)
-        except Exception as e:  # noqa: BLE001
-            spellers = {}
-            setup_error = e
-
-            def fail() -> list[Finding]:
-                raise setup_error
-
-            run("spelling", fail)
-    if "spelling" not in checks:
-        speller = spellers.get(inp.language)
-        if speller is not None:
-            run("spelling", lambda: speller.check(inp.reply))
-            data["speller"] = speller.name
-        else:
-            checks["spelling"] = "skipped"
-            data["spelling_skipped"] = skip_reason or f"no spell checker for {inp.language}"
 
     counts = Counter(f.severity.value for f in findings)
     data["checks"] = checks

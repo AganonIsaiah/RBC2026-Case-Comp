@@ -12,7 +12,7 @@ from polybot.rules.language import check_formality, check_language
 from polybot.schemas import ErrorType, EvalInput, Finding, Language, Severity, TierStatus
 
 GLOSSARY = load_glossary(REPO_ROOT / "data" / "glossary.json")
-SETTINGS = Settings(mode="mock", spellcheck="auto", data_dir=REPO_ROOT / "data", llm_model="x")
+SETTINGS = Settings(mode="mock", data_dir=REPO_ROOT / "data", llm_model="x")
 
 
 def types(findings: list[Finding], min_sev: Severity = Severity.WARNING) -> set[ErrorType | None]:
@@ -150,7 +150,7 @@ def test_run_rules_clean_reply() -> None:
     )
     assert r.status is TierStatus.OK
     assert not r.has_errors
-    assert r.data["checks"]["spelling"] == "skipped"
+    assert set(r.data["checks"]) == {"numbers", "glossary", "language", "formality"}
     assert r.cost_usd == 0 and r.latency_ms >= 0
 
 
@@ -167,33 +167,20 @@ def test_run_rules_flags_errors() -> None:
     assert {ErrorType.WRONG_NUMBER, ErrorType.WRONG_LANGUAGE_VARIETY} <= types(r.findings)
 
 
-class _Broken:
-    name = "broken"
+def test_failed_check_is_never_a_pass(monkeypatch: pytest.MonkeyPatch) -> None:
+    import polybot.rules as rules
 
-    def check(self, text: str) -> list[Finding]:
+    def boom(reply: str, lang: Language) -> list[Finding]:
         raise RuntimeError("boom")
 
-
-def test_failed_check_is_never_a_pass() -> None:
+    monkeypatch.setattr(rules, "check_formality", boom)
     r = run_rules(
         EvalInput(language=Language.FR, approved_answer_en="Hi.", reply="Bonjour."),
         settings=SETTINGS,
-        spellers={Language.FR: _Broken()},
     )
     assert r.status is TierStatus.FAILED
-    assert r.data["checks"]["spelling"] == "failed"
+    assert r.data["checks"]["formality"] == "failed"
     assert "boom" in (r.error or "")
-
-
-def test_spellcheck_on_without_backend_fails(monkeypatch: pytest.MonkeyPatch) -> None:
-    import polybot.rules.spelling as sp
-
-    monkeypatch.setattr(sp, "_available", lambda module: False)
-    s = Settings(mode="mock", spellcheck="on", data_dir=REPO_ROOT / "data", llm_model="x")
-    r = run_rules(
-        EvalInput(language=Language.FR, approved_answer_en="Hi.", reply="Bonjour."), settings=s
-    )
-    assert r.status is TierStatus.FAILED
 
 
 # --------------------------------------------------------------------------- CLI

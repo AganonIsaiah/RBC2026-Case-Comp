@@ -1,9 +1,6 @@
-import csv
-import io
 import random
 
 from polybot.data import (
-    Item,
     apply_split,
     build_items,
     dataset_hash,
@@ -19,7 +16,6 @@ from polybot.data.perturb import (
     wrong_language_variety,
     wrong_number,
 )
-from polybot.data.verify import export_csv, import_csv
 from polybot.rules import run_rules
 from polybot.schemas import ErrorType
 
@@ -95,25 +91,3 @@ def test_planted_number_errors_are_caught_by_rules(settings):
     assert items
     caught = sum(run_rules(i.to_input(), settings=settings).has_errors for i in items)
     assert caught / len(items) >= 0.9
-
-
-def test_verify_csv_round_trip(settings, tmp_path):
-    items: list[Item] = build_items(_seed(settings))[:6]
-    path = tmp_path / "verify.csv"
-    export_csv(items, path)
-    text = path.read_text("utf-8-sig")
-    assert "perturb:" not in text  # generator labels hidden by default
-    labels = ["clean", "error", "", "clean", "error", "bogus"]
-    reader = list(csv.reader(io.StringIO(text)))
-    out = io.StringIO()
-    w = csv.writer(out)
-    w.writerow(reader[0] + ["verifier_label"])
-    for row, lab in zip(reader[1:], labels, strict=True):
-        w.writerow(row + [lab])
-    path.write_text(out.getvalue(), "utf-8-sig")
-    updated, stats = import_csv(items, path)
-    assert stats["verified"] == 4 and stats["blank"] == 2
-    assert sum(i.human_verified for i in updated) == 4
-    assert updated[0].human_label == "clean"
-    # The human label wins over the generator label.
-    assert updated[1].is_error == 1

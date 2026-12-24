@@ -14,7 +14,7 @@ interface Range {
 }
 
 // Checks whose `found` value is literal reply text (numbers report a normalised value instead).
-const LITERAL_CHECKS = new Set(["glossary", "formality", "spelling"]);
+const LITERAL_CHECKS = new Set(["glossary", "formality"]);
 const LATIN = /^[\p{Script=Latin}'’-]+$/u;
 
 function literalRanges(reply: string, token: string): [number, number][] {

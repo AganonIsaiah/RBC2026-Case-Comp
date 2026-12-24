@@ -293,23 +293,17 @@ def run_benchmark(
             if r.tiers.get("jev") and r.tiers["jev"].status is TierStatus.OK
         }
     )
-    verified = [r for r in evals if r.item.human_verified]
     metrics = {
         "mock": settings.is_mock,
         "split": eval_split,
         "final": final,
         "n_items": len(evals),
         "n_sources": len({r.item.source_id for r in evals}),
-        "n_human_verified": len(verified),
         "headline": headline(summary),
         "systems": summary,
         "systems_labels": dict(SYSTEMS),
         "runtime_s": round(time.time() - t0, 1),
     }
-    if verified:
-        metrics["systems_verified_only"] = summarize(
-            verified, simulate(verified, val), n_boot, seed
-        )
     config = {
         "created_utc": datetime.now(UTC).isoformat(),
         "mode": settings.mode,
@@ -338,13 +332,13 @@ def run_benchmark(
     with (out_dir / "predictions.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(
-            ["id", "source_id", "language", "label", "error_type", "human_verified"]
+            ["id", "source_id", "language", "label", "error_type"]
             + [f"{k}_pred" for k, _ in SYSTEMS]
             + ["pipeline_used_llm", "jev_latency_ms", "llm_latency_ms", "jev_cost_usd", "llm_cost_usd"]
         )  # fmt: skip
         for i, r in enumerate(evals):
             w.writerow(
-                [r.item.id, r.item.source_id, r.item.language.value, r.y, r.item.error_type.value, r.item.human_verified]
+                [r.item.id, r.item.source_id, r.item.language.value, r.y, r.item.error_type.value]
                 + [sim[k]["pred"][i] for k, _ in SYSTEMS]
                 + [sim["pipeline"]["used_llm"][i], _lat(r, ["jev"]), _lat(r, ["llm"]), _cost(r, ["jev"]), _cost(r, ["llm"])]
             )  # fmt: skip

@@ -34,16 +34,12 @@ class Item(BaseModel):
     error_type: ErrorType
     dimension: Dimension | None
     generator: str
-    human_verified: bool = False
-    human_label: Literal["clean", "error"] | None = None
     topic: str | None = None
     dataset: str = "maple"
 
     @property
     def is_error(self) -> int:
-        """Gold label; a fluent speaker's verdict overrides the generator's when present."""
-        label = self.human_label or self.label
-        return 1 if label == "error" else 0
+        return 1 if self.label == "error" else 0
 
     def to_input(self) -> EvalInput:
         return EvalInput(

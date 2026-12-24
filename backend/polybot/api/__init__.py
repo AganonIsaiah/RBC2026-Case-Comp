@@ -186,15 +186,6 @@ def benchmark_latest() -> dict:
     return latest_payload(settings().results_dir)
 
 
-@app.get("/api/benchmark/files/{run}/{name}")
-def benchmark_file(run: str, name: str) -> FileResponse:
-    base = settings().results_dir.resolve()
-    f = (base / run / name).resolve()
-    if base not in f.parents or not f.is_file() or f.suffix not in (".png", ".csv", ".json"):
-        raise HTTPException(404, "not found")
-    return FileResponse(f)
-
-
 # Serve the built frontend when present (Docker image / `npm run build`).
 _DIST = Path(__file__).resolve().parents[3] / "frontend" / "dist"
 if _DIST.exists():

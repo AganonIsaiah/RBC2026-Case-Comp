@@ -8,7 +8,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       POLYBOT_MODE: mock
-      POLYBOT_SPELLCHECK: "off"
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6

@@ -10,12 +10,10 @@ from typing import Literal
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 Mode = Literal["mock", "live"]
-SpellSetting = Literal["auto", "on", "off"]
 
 # Pinned model versions. Change deliberately and re-check the routing thresholds when you do.
 DEFAULT_JEV_MODEL = "jev-1.16.0"
 DEFAULT_LLM_MODEL = "claude-haiku-5-5"
-DEFAULT_TRANSLATION_MODEL = "claude-sonnet-5-5"  # must differ from the judge
 
 # USD per million tokens (input, output). Source: Anthropic pricing table, Nov 2026.
 LLM_PRICES: dict[str, tuple[float, float]] = {
@@ -31,11 +29,9 @@ JEV_PRICE_PER_MTOK = 0.042
 @dataclass(frozen=True)
 class Settings:
     mode: Mode = "mock"
-    spellcheck: SpellSetting = "auto"
     data_dir: Path = REPO_ROOT / "data"
     llm_model: str = DEFAULT_LLM_MODEL
     llm_effort: str | None = None
-    translation_model: str = DEFAULT_TRANSLATION_MODEL
     jev_model: str = DEFAULT_JEV_MODEL
     cache_path: Path = REPO_ROOT / "data" / "cache" / "api_cache.sqlite"
     db_path: Path = REPO_ROOT / "data" / "polybot.sqlite"
@@ -55,23 +51,13 @@ def load_settings() -> Settings:
     mode = env.get("POLYBOT_MODE", "mock").strip().lower()
     if mode not in ("mock", "live"):
         raise ValueError(f"POLYBOT_MODE must be 'mock' or 'live', got {mode!r}")
-    spell = env.get("POLYBOT_SPELLCHECK", "auto").strip().lower()
-    if spell not in ("auto", "on", "off"):
-        raise ValueError(f"POLYBOT_SPELLCHECK must be auto, on or off, got {spell!r}")
     data_dir = Path(env.get("POLYBOT_DATA_DIR", REPO_ROOT / "data"))
     llm_model = env.get("LLM_MODEL", DEFAULT_LLM_MODEL)
-    translation_model = env.get("TRANSLATION_MODEL", DEFAULT_TRANSLATION_MODEL)
-    if translation_model == llm_model:
-        raise ValueError(
-            "TRANSLATION_MODEL must differ from LLM_MODEL so the judge never grades its own work"
-        )
     return Settings(
         mode=mode,  # type: ignore[arg-type]
-        spellcheck=spell,  # type: ignore[arg-type]
         data_dir=data_dir,
         llm_model=llm_model,
         llm_effort=env.get("LLM_EFFORT") or None,
-        translation_model=translation_model,
         jev_model=env.get("JEV_MODEL", DEFAULT_JEV_MODEL),
         cache_path=Path(env.get("POLYBOT_CACHE", data_dir / "cache" / "api_cache.sqlite")),
         db_path=Path(env.get("POLYBOT_DB", data_dir / "polybot.sqlite")),

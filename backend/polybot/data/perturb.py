@@ -1,7 +1,7 @@
 """Programmatic variants: meaning-preserving rewrites (clean) and one planted error each.
 
 These are deterministic and free. Some error types (unnatural phrasing, context errors) are
-crude when done by rule; ``polybot data generate`` can produce LLM-written variants instead.
+crude when done by rule.
 Because rule checks and some perturbations share vocabularies, rules have an easier time on
 programmatic errors than on real ones. The README lists this as a limitation.
 """

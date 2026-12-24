@@ -11,17 +11,6 @@ dependencies = [
     "numpy>=1.26",
     "fastapi>=0.115",
     "uvicorn>=0.30",
-    "huggingface-hub>=0.25",
-]
-
-[project.optional-dependencies]
-# Heavy, opt-in spell checkers. Not installed by default so mock mode needs no downloads.
-# LanguageTool needs Java 17+ and downloads ~260 MB on first use (GPL-3.0 wrapper).
-# pycorrector imports torch and downloads the MacBERT model (~400 MB) on first use.
-spell = [
-    "language-tool-python==4.0.0",
-    "pycorrector==1.1.4",
-    "torch>=2.4",
 ]
 
 [project.scripts]

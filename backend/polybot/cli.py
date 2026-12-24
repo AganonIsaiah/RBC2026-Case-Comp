@@ -42,8 +42,6 @@ def _print_result(inp: EvalInput, result: TierResult) -> None:
     )
     checks = result.data.get("checks", {})
     print("Checks: " + ", ".join(f"{k}={v}" for k, v in checks.items()))
-    if reason := result.data.get("spelling_skipped"):
-        print(f"  spelling: {reason}")
 
     def fmt(ms: list[dict]) -> str:
         return (
@@ -186,64 +184,6 @@ def cmd_data_samples(args: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_data_export(args: argparse.Namespace) -> int:
-    from polybot.data import apply_split
-    from polybot.data.verify import INSTRUCTIONS, export_csv
-
-    s = _settings()
-    items = apply_split(_load_items(s, args.dataset), args.split)
-    out = Path(args.out)
-    n = export_csv(items, out, hide_generator_label=not args.show_labels)
-    print(f"Exported {n} {args.split} items to {out}\n{INSTRUCTIONS}")
-    return 0
-
-
-def cmd_data_import(args: argparse.Namespace) -> int:
-    from polybot.data import dataset_path, write_jsonl
-    from polybot.data.verify import import_csv
-
-    s = _settings()
-    items = _load_items(s, args.dataset)
-    updated, stats = import_csv(items, Path(args.csv))
-    write_jsonl(updated, Path(args.dataset) if args.dataset else dataset_path(s.data_dir))
-    print(stats)
-    print(f"Human-verified items now: {sum(i.human_verified for i in updated)} of {len(updated)}")
-    return 0
-
-
-def cmd_data_flores(args: argparse.Namespace) -> int:
-    from polybot.data import write_jsonl
-    from polybot.data.flores import build_flores, flores_path
-
-    s = _settings()
-    try:
-        items = build_flores(args.n)
-    except Exception as e:  # noqa: BLE001
-        print(f"error: could not download FLORES+ ({e}).\nAccept the terms at "
-              "https://huggingface.co/datasets/openlanguagedata/flores_plus and set HF_TOKEN.", file=sys.stderr)  # fmt: skip
-        return 2
-    write_jsonl(items, flores_path(s.data_dir))
-    print(f"Wrote {len(items)} FLORES+ items to {flores_path(s.data_dir)}")
-    return 0
-
-
-def cmd_data_extend(args: argparse.Namespace) -> int:
-    from polybot.data.generate import extend_seed
-
-    s = _settings()
-    if s.is_mock:
-        print(
-            "error: generation calls the API; set POLYBOT_MODE=live and ANTHROPIC_API_KEY",
-            file=sys.stderr,
-        )
-        return 2
-    src = s.data_dir / "seed" / "maple_seed.json"
-    out = Path(args.out) if args.out else s.data_dir / "seed" / "maple_extended.json"
-    n = extend_seed(s, src, out, args.total, args.yes)
-    print(f"Added {n} answers -> {out}. Build with: polybot data build --seed {out}")
-    return 0
-
-
 def _progress(stage: str, i: int, n: int) -> None:
     if i == n or i % 25 == 0:
         print(f"  {stage}: {i}/{n}", file=sys.stderr)
@@ -345,15 +285,6 @@ def cmd_serve(args: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_reviews_export(args: argparse.Namespace) -> int:
-    from polybot.api.store import Store
-
-    s = _settings()
-    n = Store(s.db_path).export_decisions(Path(args.out))
-    print(f"Exported {n} human decisions to {args.out}.")
-    return 0
-
-
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="polybot", description="Multilingual chatbot reply tester")
     sub = p.add_subparsers(dest="command", required=True)
@@ -393,25 +324,6 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("--out")
     c.add_argument("--random-seed", type=int, default=7)
     c.set_defaults(func=cmd_data_samples)
-    c = d.add_parser("export-verify", help="Export items to CSV for fluent speakers")
-    c.add_argument("--out", required=True)
-    c.add_argument("--split", default="test", choices=["train", "validation", "test"])
-    c.add_argument("--dataset")
-    c.add_argument("--show-labels", action="store_true")
-    c.set_defaults(func=cmd_data_export)
-    c = d.add_parser("import-verify", help="Import verifier answers from CSV")
-    c.add_argument("csv")
-    c.add_argument("--dataset")
-    c.set_defaults(func=cmd_data_import)
-    c = d.add_parser("flores", help="Download FLORES+ and build the content-only check set")
-    c.add_argument("-n", type=int, default=100)
-    c.set_defaults(func=cmd_data_flores)
-    c = d.add_parser("extend", help="Generate more answers + translations with the API")
-    c.add_argument("--total", type=int, default=150)
-    c.add_argument("--out")
-    c.add_argument("--yes", action="store_true", help="Skip the >US$2 confirmation")
-    c.set_defaults(func=cmd_data_extend)
-
     c = sub.add_parser("bench", help="Benchmark Jev, the LLM and the pipeline")
     c.add_argument("--dataset")
     c.add_argument(
@@ -438,13 +350,6 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("--host", default="127.0.0.1")
     c.add_argument("--port", type=int, default=8000)
     c.set_defaults(func=cmd_serve)
-
-    r = sub.add_parser("reviews", help="Human review decisions").add_subparsers(
-        dest="reviews_cmd", required=True
-    )
-    c = r.add_parser("export", help="Export decisions as JSONL training data")
-    c.add_argument("--out", required=True)
-    c.set_defaults(func=cmd_reviews_export)
     return p
 
 

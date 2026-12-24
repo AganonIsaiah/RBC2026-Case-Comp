@@ -11,7 +11,6 @@ from polybot.config import load_settings
 def settings(tmp_path, monkeypatch):
     """Mock-mode settings whose writable paths live in a temp directory."""
     monkeypatch.setenv("POLYBOT_MODE", "mock")
-    monkeypatch.setenv("POLYBOT_SPELLCHECK", "off")
     s = load_settings()
     return dataclasses.replace(
         s,

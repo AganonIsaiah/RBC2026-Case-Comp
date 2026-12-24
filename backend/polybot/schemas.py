@@ -87,7 +87,7 @@ class Severity(StrEnum):
 
 
 class Finding(BaseModel):
-    check: str  # e.g. numbers, glossary, language, formality, spelling
+    check: str  # numbers, glossary, language or formality
     severity: Severity
     message: str
     error_type: ErrorType | None = None

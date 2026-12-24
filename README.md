@@ -105,7 +105,6 @@ Each reply is judged on three dimensions:
 - Required banking terms from `data/glossary.json` must be present.
 - The language and script must be right. A Cantonese reply written in standard Mandarin is flagged (using `canto-filter`).
 - Formality: for example, *tu* instead of *vous* in French.
-- Optional spell-checking (LanguageTool for French, pycorrector for Mandarin).
 
 **Tier 2: Jev** (`backend/polybot/jev/`). One request asks five questions: same meaning (yes/no probability), missing or added facts (yes/no), consistent with the conversation (yes/no), tone and clarity (score 0–2), and the main error type (choice of 11 types or none).
 
@@ -163,11 +162,6 @@ TYPESAFE_API_KEY=...
 
 Then add `--env-file .env` to any command, for example `uv run --env-file .env polybot serve`.
 
-| Optional | How |
-|---|---|
-| Spell checkers | `uv sync --extra spell`. LanguageTool needs Java 17+ (GPL-3.0 wrapper); pycorrector needs PyTorch. |
-| FLORES+ check | Accept the dataset terms on Hugging Face, set `HF_TOKEN`, then run `polybot data flores`. |
-
 **Other commands:**
 
 ```bash
@@ -204,27 +198,25 @@ The export also bundles the latest real benchmark from `results/`. To deploy, co
 
 ## How the data was made
 
-- **Approved answers.** 36 English answers for the fictional Maple Bank across six topics: accounts, cards, fees, fraud, loans and transfers. 12 include earlier conversation turns. `polybot data extend` can generate more with the API.
+- **Approved answers.** 36 English answers for the fictional Maple Bank across six topics: accounts, cards, fees, fraud, loans and transfers. 12 include earlier conversation turns.
 - **Translations.** Each answer is in French (Canada), Mandarin (Simplified) and written colloquial Cantonese (Traditional). The translations were machine-generated with `claude-opus-5-5`, a different model from the judge (`claude-haiku-5-5`), so the judge never grades its own translations. The `generator` field records the source of every item.
 - **Clean variants.** Three per answer and language: the original plus two meaning-preserving rewrites (a greeting with reformatted numbers, and a closing line), so no check can treat "edited" as a sign of "wrong".
 - **Planted errors.** Up to four per answer and language, one error each, across 11 types: content (wrong number, wrong currency, dropped negation, missing clause, added claim, wrong term), context (ignores or contradicts an earlier turn) and UX (wrong formality, unnatural phrasing, wrong language variety).
 - **Size.** 756 items: 324 clean and 432 with errors, 252 per language.
 - **Splits.** 60/20/20 train/validation/test, grouped by source answer (462/147/147 items from 22/7/7 answers). A test enforces that no answer crosses splits.
-- **Human check.** `polybot data export-verify` writes a CSV for fluent speakers with the labels hidden, and `polybot data import-verify` reads their answers back. Human labels override generated ones, and metrics are reported separately for verified items.
-- **FLORES+.** Professional human translations from [FLORES+](https://huggingface.co/datasets/openlanguagedata/flores_plus) can be used for an extra content-only check outside banking.
 
 ## Project structure
 
 ```
 backend/polybot/
-  rules/           tier 1: numbers, currency, glossary, script, formality, spelling
+  rules/           tier 1: numbers, currency, glossary, script, formality
   jev/             tier 2: Jev client and mock
   router.py        tier 3: escalation on low Jev confidence
   llm/             tier 4: LLM judge and mock
   pipeline/        runs a reply through the tiers
   api/             FastAPI app, SQLite review store, sample chatbot
   bench/           benchmark and metrics
-  data/            dataset building, error planting, splits, verification
+  data/            dataset building, error planting, splits
   demo_export.py   pre-computed responses for the static demo
   cli.py           the `polybot` command
 backend/tests/     pytest suite
@@ -237,7 +229,7 @@ results/           saved benchmark runs
 ## Limitations
 
 - **The errors are synthetic.** Each planted error is a single, clean change, unlike real chatbot mistakes, so rule checks look better here than they would on real traffic. Some perturbations are clumsy: the French formality one turns *votre carte* into *ton carte* rather than *ta carte*.
-- **The translations are machine-generated and unreviewed.** A "clean" reply may contain an error, and 0 of the 756 items have been verified by a fluent speaker yet.
+- **The translations are machine-generated and unreviewed.** No fluent speaker has checked the 756 items, so a "clean" reply may contain an error.
 - **Cantonese has the weakest tooling.** The variety check relies on `canto-filter`'s heuristics, formality isn't checked, and Jev's Cantonese coverage isn't documented.
 - **The dataset is small.** 36 answers give only 7 per evaluation split, so confidence intervals are wide.
 - **Mock mode is not evidence.** Its scores are derived from the rules and say nothing about Jev or the LLM.
@@ -253,4 +245,4 @@ None of this is implemented; it is a prototype on synthetic data.
 
 ## Attribution
 
-Uses [FLORES+](https://huggingface.co/datasets/openlanguagedata/flores_plus) (CC BY-SA 4.0) and [canto-filter](https://github.com/CanCLID/canto-filter) (MIT). The optional spell-check extra installs LanguageTool (LGPL / GPL-3.0 Python wrapper) and pycorrector (Apache-2.0).
+Uses [canto-filter](https://github.com/CanCLID/canto-filter) (MIT) for the Cantonese variety check and [Jev by TypeSafe](https://docs.typesafe.ai) for translation scoring.

@@ -73,8 +73,7 @@ export default function BenchmarkPage() {
       <Panel title={`Results · ${data.run}`}>
         <p className="text-sm text-muted">
           Split: <b>{m.split}</b>
-          {m.final ? " (final)" : " (development run, thresholds tuned on this split)"} · {m.n_items} replies from {m.n_sources} source answers · human-verified:{" "}
-          <b>{m.n_human_verified}</b>. Intervals are 95% bootstrap CIs resampled by source answer.
+          {m.final ? " (final)" : " (development run, thresholds tuned on this split)"} · {m.n_items} replies from {m.n_sources} source answers. Intervals are 95% bootstrap CIs resampled by source answer.
         </p>
       </Panel>
       <div className="grid gap-4 xl:grid-cols-2">
